@@ -8,7 +8,7 @@ export type LegalPageType = 'privacy' | 'terms' | 'cookies';
 const pageMeta: Record<LegalPageType, { title: string; intro: string }> = {
   privacy: {
     title: 'Privacy Policy',
-    intro: 'How ID Cleaning Solutions collects, uses and protects personal information.',
+    intro: 'How ID Cleaning solutions collects, uses and protects personal information.',
   },
   terms: {
     title: 'Terms of Use',
@@ -27,8 +27,8 @@ export const LegalPage = ({ type }: { type: LegalPageType }) => {
     <>
       <header className="border-b border-navy/10 bg-white">
         <Container className="flex h-20 items-center justify-between">
-          <a href="/" className="rounded-md" aria-label="ID Cleaning Solutions home">
-            <span className="text-[17px] font-extrabold text-navy">ID Cleaning Solutions</span>
+          <a href="/" className="rounded-md" aria-label="ID Cleaning solutions home">
+            <span className="text-[17px] font-extrabold text-navy">ID Cleaning solutions</span>
           </a>
           <a href="/" className="inline-flex items-center gap-2 text-[13px] font-semibold text-navy hover:text-azure">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

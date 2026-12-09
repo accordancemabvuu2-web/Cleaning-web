@@ -397,7 +397,7 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
 
         <div className="pt-1">
           <p className="mb-3 text-[12px] leading-[1.6] text-muted">
-            By submitting this enquiry, you agree that ID Cleaning Solutions may use the information provided only to
+            By submitting this enquiry, you agree that ID Cleaning solutions may use the information provided only to
             respond to your request and prepare a quotation. This does not subscribe you to marketing emails.
             Please see our <a href="/privacy" className="font-semibold text-navy underline">Privacy Policy</a>.
           </p>

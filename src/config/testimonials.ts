@@ -24,7 +24,7 @@ export const testimonialsData: TestimonialItem[] = [
     clientName: "Marcus L.",
     clientType: "Commercial Client",
     suburb: "Vaughan, Ontario",
-    feedback: "ID Cleaning Solutions coordinated smoothly with our site schedule and delivered consistent results across the common areas and residential units.",
+    feedback: "ID Cleaning solutions coordinated smoothly with our site schedule and delivered consistent results across the common areas and residential units.",
     rating: 5,
     isVerifiedReview: true,
   },

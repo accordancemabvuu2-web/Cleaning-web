@@ -236,7 +236,7 @@ export default {
     ];
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:680px;color:#111827">
-        <h2 style="color:#0A2E73">New Cleaning Enquiry – ID Cleaning Solutions</h2>
+        <h2 style="color:#0A2E73">New Cleaning Enquiry – ID Cleaning solutions</h2>
         <table style="width:100%;border-collapse:collapse">
           ${htmlRows.map(([label, value]) =>
             `<tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold;width:180px">${label}</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${value.replace(/\n/g, "<br>")}</td></tr>`
@@ -245,7 +245,7 @@ export default {
       </div>`;
 
     const text = [
-      "NEW CLEANING ENQUIRY – ID CLEANING SOLUTIONS",
+      "NEW CLEANING ENQUIRY – ID Cleaning solutions",
       "",
       `Customer name: ${data.fullName}`,
       `Phone number: ${data.phoneNumber}`,
@@ -263,7 +263,7 @@ export default {
     const resendPayload: Record<string, unknown> = {
       from: `Cleaning Enquiry <${env.RESEND_FROM_EMAIL}>`,
       to: [recipient],
-      subject: "New Cleaning Enquiry – ID Cleaning Solutions",
+      subject: "New Cleaning Enquiry – ID Cleaning solutions",
       html,
       text,
     };

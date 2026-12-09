@@ -26,7 +26,7 @@ export const WhyChooseUs = () => (
     <Container>
       <SectionIntro
         label="Why choose us"
-        title="Why Choose ID Cleaning Solutions?"
+        title="Why Choose ID Cleaning solutions?"
         description="We help Toronto-area builders and property teams achieve a consistent, handover-ready finish with dependable service and thorough attention to detail."
       />
 

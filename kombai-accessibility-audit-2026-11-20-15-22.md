@@ -1,4 +1,4 @@
-# Accessibility audit — ID Cleaning Solutions
+# Accessibility audit — ID Cleaning solutions
 
 - **Date:** 2026-11-20 (15:22 local)
 - **Page:** `http://localhost:5173/` (single-page site, whole document)

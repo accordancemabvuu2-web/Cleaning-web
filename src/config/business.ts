@@ -59,7 +59,7 @@ export interface BusinessConfig {
 }
 
 export const businessConfig: BusinessConfig = {
-  companyName: "ID Cleaning Solutions",
+  companyName: "ID Cleaning solutions",
   managingDirector: "Innocent Chirombe",
   tagline: "Built Clean. Ready for What's Next.",
   taglineSubtitle: "Post-Construction Cleaning in the Toronto Area",

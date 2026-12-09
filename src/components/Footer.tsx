@@ -17,8 +17,8 @@ export const Footer = ({ onSelectService }: FooterProps) => (
           <div className="flex items-center gap-3">
             <span className="leading-none">
               <span className="block text-[18px] font-extrabold tracking-[-0.02em]">ID Cleaning</span>
-              <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-[#A9C4F0]">
-                Solutions
+              <span className="mt-1 block text-[9px] font-bold normal-case tracking-[0.2em] text-[#A9C4F0]">
+                solutions
               </span>
             </span>
           </div>
