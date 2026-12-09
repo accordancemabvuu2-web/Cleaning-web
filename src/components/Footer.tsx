@@ -15,18 +15,10 @@ export const Footer = ({ onSelectService }: FooterProps) => (
       <div className="grid grid-cols-1 gap-9 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
-            <img
-              src="/id-tid-logo.jpeg"
-              alt=""
-              width={48}
-              height={48}
-              loading="lazy"
-              className="h-12 w-12 rounded-full bg-white object-contain"
-            />
             <span className="leading-none">
-              <span className="block text-[18px] font-extrabold tracking-[-0.02em]">ID TID</span>
+              <span className="block text-[18px] font-extrabold tracking-[-0.02em]">ID Cleaning</span>
               <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-[#A9C4F0]">
-                Services Inc.
+                Solutions
               </span>
             </span>
           </div>

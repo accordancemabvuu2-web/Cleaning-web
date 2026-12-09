@@ -34,7 +34,7 @@ export const About = () => (
   <section id="about" className="bg-white py-14 sm:py-16 lg:py-20">
     <Container>
       <SectionIntro
-        label="About ID TID"
+        label="About ID Cleaning Solutions"
         title="More Than Cleaning. We Care About Your Space."
       />
 

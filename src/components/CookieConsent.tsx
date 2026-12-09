@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Settings2, X } from 'lucide-react';
 
-const STORAGE_KEY = 'id-tid-cookie-preferences';
+const STORAGE_KEY = 'id-cleaning-solutions-cookie-preferences';
 
 type Preferences = { essential: true; analytics: boolean };
 
