@@ -18,13 +18,12 @@ export const Footer = ({ onSelectService }: FooterProps) => (
             <span className="leading-none">
               <span className="block text-[18px] font-extrabold tracking-[-0.02em]">ID Cleaning</span>
               <span className="mt-1 block text-[9px] font-bold normal-case tracking-[0.2em] text-[#A9C4F0]">
-                solutions
+                Solutions
               </span>
             </span>
           </div>
           <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-white/75">
-            {businessConfig.tagline} Professional post-construction cleaning for new buildings, high-rise
-            developments, townhouses, and large-scale residential projects across the GTA.
+            {businessConfig.tagline} Residential, office, and commercial cleaning across North York and the GTA, with recurring and agreed after-hours arrangements.
           </p>
         </div>
 
@@ -93,11 +92,20 @@ export const Footer = ({ onSelectService }: FooterProps) => (
               className="flex items-start gap-2.5 transition-colors hover:text-white"
             >
               <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>WhatsApp inquiry</span>
+              <span>WhatsApp {businessConfig.contact.whatsappDisplay}</span>
+            </a>
+            <a
+              href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.secondaryWhatsappNumber)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-2.5 transition-colors hover:text-white"
+            >
+              <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>WhatsApp {businessConfig.contact.secondaryWhatsappDisplay}</span>
             </a>
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{businessConfig.contact.physicalAddress}</span>
+              <span>Serving North York, Toronto, Ontario, Canada - M2L 2H9</span>
             </p>
           </div>
         </div>

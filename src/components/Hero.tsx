@@ -10,10 +10,10 @@ interface HeroProps {
 }
 
 const projectTypes = [
-  'New builds',
-  'High-rise developments',
-  'Townhouse communities',
-  'Large residential projects',
+  'Residential cleaning',
+  'Office cleaning',
+  'Commercial cleaning',
+  'Agreed overnight schedules',
 ];
 
 /**
@@ -42,7 +42,7 @@ export const Hero = ({ onQuoteClick }: HeroProps) => (
         </p>
 
         <h1 className="mt-4 text-[31px] font-extrabold leading-[1.06] tracking-[-0.035em] text-navy sm:text-[40px] lg:text-[46px]">
-          We clean new builds to handover standard.
+          Professional Cleaning Services in North York, Toronto, Ontario, Canada
         </h1>
 
         <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.7] text-muted sm:text-base">

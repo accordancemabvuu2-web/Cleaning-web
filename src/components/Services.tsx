@@ -19,11 +19,10 @@ export const Services = ({ onSelectService }: ServicesProps) => (
 
         <div className="lg:col-span-5">
           <h2 className="max-w-[24ch] text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy sm:text-[34px] lg:text-[38px]">
-            Built for the Final Stage of Your Project
+            Cleaning for Homes and Businesses
           </h2>
           <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.7] text-muted sm:text-base">
-            From single-unit turnarounds to large-scale residential developments, our crews deliver a clean, polished
-            finish when your project is ready for what&apos;s next.
+            Residential, post-construction, office, and commercial cleaning in North York and Toronto. Businesses can arrange recurring service and agreed after-hours or overnight cleaning schedules that minimise disruption.
           </p>
         </div>
 

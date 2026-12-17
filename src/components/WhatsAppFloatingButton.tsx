@@ -24,7 +24,7 @@ export const WhatsAppFloatingButton = ({ onQuoteClick }: WhatsAppFloatingButtonP
 
   const targetHref = isConfigured
     ? `https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.whatsappNumber)}?text=${encodeURIComponent(
-        `Hello ${businessConfig.companyName}, I would like to inquire about your post-construction cleaning services in the Toronto area.`
+        `Hello ${businessConfig.companyName}, I would like to inquire about your residential or commercial cleaning services in the Toronto area.`
       )}`
     : '#contact';
 

@@ -30,6 +30,8 @@ export interface BusinessConfig {
      */
     whatsappNumber: string;
     whatsappDisplay: string;
+    secondaryWhatsappNumber: string;
+    secondaryWhatsappDisplay: string;
     
     /**
      * Standard telephone display and tel: link format
@@ -59,16 +61,16 @@ export interface BusinessConfig {
 }
 
 export const businessConfig: BusinessConfig = {
-  companyName: "ID Cleaning solutions",
+  companyName: "ID Cleaning Solutions",
   managingDirector: "Innocent Chirombe",
   tagline: "Built Clean. Ready for What's Next.",
-  taglineSubtitle: "Post-Construction Cleaning in the Toronto Area",
+  taglineSubtitle: "Residential and Commercial Cleaning in North York and Toronto",
   shortDescription:
-    "We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects across the Toronto area.",
+    "Residential and commercial cleaning for homes, offices, and business premises in North York and across the Greater Toronto Area, with flexible scheduling including agreed after-hours and overnight arrangements.",
   location: {
     city: "Toronto",
     country: "Canada",
-    fullDisplay: "Toronto Area, Ontario",
+    fullDisplay: "North York, Toronto, Ontario, Canada",
     suburbsServed: [
       "Toronto",
       "North York",
@@ -83,6 +85,8 @@ export const businessConfig: BusinessConfig = {
   contact: {
     whatsappNumber: "14169909420",
     whatsappDisplay: "+1 (416) 990-9420",
+    secondaryWhatsappNumber: "14372439114",
+    secondaryWhatsappDisplay: "+1 (437) 243-9114",
     
     // Telephone number
     phoneNumber: "+14169909420",
@@ -91,10 +95,10 @@ export const businessConfig: BusinessConfig = {
     secondaryPhoneDisplay: "+1 (437) 243-9114",
     
     // Email address
-    email: "dhdone2@gmail.com",
+    email: "admin@idcleaningsolutions.ca",
     
-    // Business address
-    physicalAddress: "509-16 Carluke Cres, North York, Toronto, ON M2L 2H9",
+    // Public service-area postal code, not a claimed registered office address
+    physicalAddress: "M2L 2H9"
   },
   operatingHours: {
     weekdays: "Monday – Friday: 7:30 AM – 5:30 PM",

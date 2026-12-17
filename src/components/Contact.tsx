@@ -28,8 +28,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
               Ready for a Fresher Space?
             </h2>
             <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.7] text-muted sm:text-base">
-              Tell us what you need cleaned. Get in touch with our team to discuss your requirements and request a
-              quotation.
+              Tell us what you need cleaned. Get in touch for residential, office, or commercial cleaning, including recurring contracts and mutually agreed overnight schedules.
             </p>
           </div>
         </div>
@@ -69,7 +68,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
                       <MessageCircle className="h-3.5 w-3.5 shrink-0 text-azure" aria-hidden="true" />
                       WhatsApp
                     </dt>
-                    <dd className={valueClass}>
+                    <dd className={`${valueClass} flex flex-col gap-1`}>
                       <a
                         href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.whatsappNumber)}`}
                         target="_blank"
@@ -78,6 +77,16 @@ export const Contact = ({ selectedService }: ContactProps) => {
                       >
                         {businessConfig.contact.whatsappDisplay}
                       </a>
+                      {isWhatsAppConfigured(businessConfig.contact.secondaryWhatsappNumber) ? (
+                        <a
+                          href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.secondaryWhatsappNumber)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="tabular text-[14px] font-semibold text-navy transition-colors hover:text-azure"
+                        >
+                          {businessConfig.contact.secondaryWhatsappDisplay}
+                        </a>
+                      ) : null}
                     </dd>
                   </div>
                 ) : null}
@@ -109,7 +118,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
                       {businessConfig.location.fullDisplay}
                     </span>
                     <span className="mt-0.5 block text-[13px] leading-[1.6] text-muted">
-                      {businessConfig.contact.physicalAddress}
+                      Service-area postal code: {businessConfig.contact.physicalAddress}
                     </span>
                   </dd>
                 </div>
@@ -133,8 +142,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
             <Reveal delay={60}>
               <h3 className="mt-7 text-[15px] font-bold text-navy">Service area</h3>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
-                Our project cleaning teams serve new builds and residential developments throughout the Toronto area,
-                including:
+                Our cleaning teams serve residential, office, and commercial customers throughout North York and the Toronto area, including:
               </p>
               <p className="mt-2 text-[13px] leading-[1.9] text-navy/80">
                 {businessConfig.location.suburbsServed.join(', ')}
