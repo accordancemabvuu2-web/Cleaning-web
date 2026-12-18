@@ -87,7 +87,7 @@ export const businessConfig: BusinessConfig = {
 
 The quotation form submits JSON to `POST /api/contact`. A Cloudflare Worker validates the request, applies a basic per-IP rate limit and a honeypot check, then sends the enquiry through the Resend REST API.
 
-The recipient is read by the Worker from the server-side `CONTACT_TO_EMAIL` variable. It defaults to `accordancemabvuu@gmail.com` when the variable is absent or invalid. The customer's email is used only as `Reply-To` after server-side validation.
+The recipient is `admin@idcleaningsolutions.ca`. The customer's submitted email is used as `Reply-To` after server-side validation.
 
 ### Resend setup
 
@@ -100,7 +100,7 @@ The recipient is read by the Worker from the server-side `CONTACT_TO_EMAIL` vari
    npx wrangler secret put RESEND_API_KEY
    ```
 6. Set `RESEND_FROM_EMAIL` as a server-side environment variable (for example in the Cloudflare dashboard under Worker Settings > Variables and Secrets). Enter the exact verified sender value, such as `FreshSpace Enquiries <enquiries@example.com>`.
-7. Set `CONTACT_TO_EMAIL` as a server-side plain-text variable. The provided `wrangler.toml` defaults it to `accordancemabvuu@gmail.com`; replace that value in `wrangler.toml` or the Cloudflare Worker Variables setting if the recipient changes.
+7. Set `CONTACT_TO_EMAIL` as a server-side plain-text variable. `wrangler.toml` sets the recipient to `admin@idcleaningsolutions.ca`; verify that this value is preserved in production.
 8. If you use additional approved frontend origins, set `ALLOWED_ORIGINS` as a server-side variable. The live website is allowed automatically from its own origin.
 
 Never put the API key in a `VITE_*` variable, source file, or Git commit.
@@ -117,4 +117,4 @@ npm run deploy
 
 `npm run dev:worker` builds the site and starts the Worker locally. `npm run deploy` builds and deploys the combined static site and API Worker. Use `npx wrangler deploy --dry-run` for a deployment package check.
 
-For live verification, submit the form once and confirm an actual message is received at `accordancemabvuu@gmail.com`. Delivery cannot be confirmed from build or provider configuration alone.
+For live verification, submit the form once and confirm an actual message is received at `admin@idcleaningsolutions.ca`. Delivery cannot be confirmed from build or provider configuration alone.

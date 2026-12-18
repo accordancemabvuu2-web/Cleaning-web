@@ -15,6 +15,11 @@ interface ContactPayload {
   location: string;
   preferredDate: string;
   message: string;
+  businessName?: string;
+  premisesType?: string;
+  cleaningFrequency?: string;
+  preferredTime?: string;
+  commercialRequirements?: string;
   website?: string;
 }
 
@@ -29,9 +34,15 @@ const limits = {
   location: 200,
   preferredDate: 32,
   message: 2000,
+  businessName: 150,
+  premisesType: 150,
+  cleaningFrequency: 80,
+  preferredTime: 80,
+  commercialRequirements: 2000,
 };
 
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+const duplicateSubmissionStore = new Map<string, number>();
 
 function json(body: unknown, status = 200, headers: HeadersInit = {}) {
   return new Response(JSON.stringify(body), {
@@ -158,6 +169,11 @@ export default {
       location: cleanString(payload.location),
       preferredDate: cleanString(payload.preferredDate),
       message: cleanString(payload.message),
+      businessName: cleanString(payload.businessName),
+      premisesType: cleanString(payload.premisesType),
+      cleaningFrequency: cleanString(payload.cleaningFrequency),
+      preferredTime: cleanString(payload.preferredTime),
+      commercialRequirements: cleanString(payload.commercialRequirements),
     };
 
     const fieldErrors: Record<string, string> = {};
@@ -179,8 +195,15 @@ export default {
       fieldErrors.propertyType = "Property type is invalid.";
     }
     if (!data.location) fieldErrors.location = "Location is required.";
-    if (data.email && !isEmail(data.email)) {
+    if (!data.email) {
+      fieldErrors.email = "Email address is required.";
+    } else if (!isEmail(data.email)) {
       fieldErrors.email = "Please provide a valid email address.";
+    }
+    if (data.propertyType === "Commercial") {
+      if (!data.premisesType) fieldErrors.premisesType = "Type of premises is required.";
+      if (!data.cleaningFrequency) fieldErrors.cleaningFrequency = "Cleaning frequency is required.";
+      if (!data.preferredTime) fieldErrors.preferredTime = "Preferred cleaning time is required.";
     }
     if (!isValidDate(data.preferredDate)) {
       fieldErrors.preferredDate = "Preferred date is invalid.";
@@ -193,14 +216,42 @@ export default {
       return json({ error: "Too many requests. Please try again shortly." }, 429, cors);
     }
 
+    const duplicateKey = [
+      data.fullName.toLowerCase(),
+      data.phoneNumber.replace(/[^0-9]/g, ""),
+      data.email,
+      data.service,
+      data.location,
+      data.message,
+    ].join("|");
+    const duplicateUntil = duplicateSubmissionStore.get(duplicateKey);
+    const now = Date.now();
+    if (duplicateUntil && duplicateUntil > now) {
+      return json({ error: "This enquiry was recently submitted. Please wait before sending it again." }, 409, cors);
+    }
+    duplicateSubmissionStore.set(duplicateKey, now + 60_000);
+    if (duplicateSubmissionStore.size > 1000) {
+      for (const [key, expiresAt] of duplicateSubmissionStore) {
+        if (expiresAt <= now) duplicateSubmissionStore.delete(key);
+      }
+    }
+
     if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
       return json({ error: "Email service is not configured." }, 503, cors);
     }
 
     const submittedAt = new Date();
-    const customerEmail = data.email ? escapeHtml(data.email) : "Not supplied";
+    const customerEmail = escapeHtml(data.email);
     const preferredDate = data.preferredDate || "Not specified";
     const message = data.message || "No additional requirements provided";
+    const commercialDetails = data.propertyType === "Commercial";
+    const commercialRows = commercialDetails ? [
+      ["Business or office name", escapeHtml(data.businessName || "Not supplied")],
+      ["Type of premises", escapeHtml(data.premisesType)],
+      ["Cleaning frequency", escapeHtml(data.cleaningFrequency)],
+      ["Preferred cleaning time", escapeHtml(data.preferredTime)],
+      ["Commercial requirements", escapeHtml(data.commercialRequirements || "No additional requirements provided")],
+    ] : [];
 
     const htmlRows = [
       ["Customer name", escapeHtml(data.fullName)],
@@ -210,12 +261,13 @@ export default {
       ["Property type", escapeHtml(data.propertyType)],
       ["Location / suburb", escapeHtml(data.location)],
       ["Preferred cleaning date", escapeHtml(preferredDate)],
+      ...commercialRows,
       ["Additional message", escapeHtml(message)],
       ["Submission date and time", escapeHtml(submittedAt.toUTCString())],
     ];
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:680px;color:#111827">
-        <h2 style="color:#0A2E73">New Cleaning Quotation Request</h2>
+        <h2 style="color:#0A2E73">New Service Enquiry – ID Cleaning Solutions</h2>
         <table style="width:100%;border-collapse:collapse">
           ${htmlRows.map(([label, value]) =>
             `<tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold;width:180px">${label}</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${value.replace(/\n/g, "<br>")}</td></tr>`
@@ -224,37 +276,43 @@ export default {
       </div>`;
 
     const text = [
-      "NEW CLEANING QUOTATION REQUEST",
+      "NEW SERVICE ENQUIRY – ID CLEANING SOLUTIONS",
       "",
       `Customer name: ${data.fullName}`,
       `Phone number: ${data.phoneNumber}`,
-      `Customer email: ${data.email || "Not supplied"}`,
+      `Customer email: ${data.email}`,
       `Cleaning service: ${data.service}`,
       `Property type: ${data.propertyType}`,
       `Location / suburb: ${data.location}`,
       `Preferred cleaning date: ${preferredDate}`,
+      ...(commercialDetails ? [
+        `Business or office name: ${data.businessName || "Not supplied"}`,
+        `Type of premises: ${data.premisesType}`,
+        `Cleaning frequency: ${data.cleaningFrequency}`,
+        `Preferred cleaning time: ${data.preferredTime}`,
+        `Commercial requirements: ${data.commercialRequirements || "No additional requirements provided"}`,
+      ] : []),
       `Additional message: ${message}`,
       `Submission date and time: ${submittedAt.toUTCString()}`,
     ].join("\n");
 
-    const configuredRecipient = cleanString(env.CONTACT_TO_EMAIL);
-    const recipient = isEmail(configuredRecipient) ? configuredRecipient : DEFAULT_RECIPIENT;
+    const recipient = DEFAULT_RECIPIENT;
 
     const resendPayload: Record<string, unknown> = {
-      from: env.RESEND_FROM_EMAIL,
+      from: `Cleaning Enquiry <${env.RESEND_FROM_EMAIL}>`,
       to: [recipient],
-      subject: `New Cleaning Quotation Request – ${data.fullName}`,
+      subject: "New Service Enquiry – ID Cleaning Solutions",
       html,
       text,
     };
-    if (data.email) resendPayload.reply_to = data.email;
+    resendPayload.reply_to = data.email;
 
     let resendResponse: Response;
     try {
       resendResponse = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${env.RESEND_API_KEY}`,
+          Authorization: 'Bearer ' + env.RESEND_API_KEY,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(resendPayload),
@@ -264,7 +322,20 @@ export default {
     }
 
     if (!resendResponse.ok) {
-      console.error(`Resend email request failed with status ${resendResponse.status}`);
+      let providerMessage = "";
+      try {
+        const providerResponse = await resendResponse.json() as { message?: unknown };
+        providerMessage =
+          typeof providerResponse.message === "string"
+            ? providerResponse.message.slice(0, 300)
+            : "";
+      } catch {
+        providerMessage = "Response body was not JSON";
+      }
+      console.error(
+        `Resend email request failed with status ${resendResponse.status}` +
+        (providerMessage ? `: ${providerMessage}` : "")
+      );
       return json({ error: "We could not send your enquiry. Please try again shortly." }, 502, cors);
     }
 

@@ -26,8 +26,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
               Ready for a Fresher Space?
             </h2>
             <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.7] text-muted sm:text-base">
-              Tell us what you need cleaned. Get in touch with our team to discuss your requirements and request a
-              quotation.
+              Tell us what you need cleaned. Get in touch for residential, office, or commercial cleaning, including recurring contracts and mutually agreed overnight schedules.
             </p>
           </div>
         </div>
@@ -44,18 +43,18 @@ export const Contact = ({ selectedService }: ContactProps) => {
                     Telephone
                   </dt>
                   <dd className={`${valueClass} space-y-1.5`}>
-                    <a
-                      href="tel:+14372439114"
-                      className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
-                    >
-                      Innocent: +1 (437) 243-9114
-                    </a>
-                    <a
-                      href="tel:+14169909420"
-                      className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
-                    >
-                      Dinesh: +1 (416) 990-9420
-                    </a>
+                  <a
+  href={`tel:${businessConfig.contact.phoneNumber}`}
+  className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
+>
+  {businessConfig.managingDirector.split(' ')[0]}: {businessConfig.contact.phoneDisplay}
+</a>
+<a
+  href={`tel:${businessConfig.contact.secondPhoneNumber}`}
+  className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
+>
+  {businessConfig.ceo.split(' ')[0]}: {businessConfig.contact.secondPhoneDisplay}
+</a>
                   </dd>
                 </div>
 
@@ -86,7 +85,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
                       {businessConfig.location.fullDisplay}
                     </span>
                     <span className="mt-0.5 block text-[13px] leading-[1.6] text-muted">
-                      {businessConfig.contact.physicalAddress}
+                      Service-area postal code: {businessConfig.contact.physicalAddress}
                     </span>
                   </dd>
                 </div>

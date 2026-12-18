@@ -30,10 +30,26 @@ export const servicesData: CleaningService[] = [
     badge: "Overnight service"
   },
   {
+    id: "commercial-office",
+    slug: "commercial-office-cleaning",
+    title: "Commercial & Office Cleaning",
+    category: "commercial",
+    shortDescription: "Reliable recurring cleaning for offices and business premises, scheduled around normal operations.",
+    fullDescription: "We provide tailored office and workplace cleaning for businesses, including common areas, washrooms, kitchens, floors, and high-touch surfaces. Recurring cleaning contracts and access arrangements can be agreed in advance, with after-hours and overnight schedules where mutually arranged.",
+    features: [
+      "Office, workplace, and common-area cleaning",
+      "Washroom, kitchen, floor, and surface cleaning",
+      "Recurring cleaning contracts",
+      "Agreed after-hours or overnight access"
+    ],
+    image: images.highRise,
+    badge: "Commercial"
+  },
+  {
     id: "residential",
     slug: "residential-cleaning",
     title: "Post-Construction Cleanup",
-    category: "specialized",
+    category: "residential",
     shortDescription: "Detailed cleanup that turns a newly built or renovated property into a move-in-ready space.",
     fullDescription: "We remove construction dust, debris, residue, and fine particles from every surface so your project is ready for its final walkthrough, handover, or occupancy.",
     features: [
@@ -65,7 +81,7 @@ export const servicesData: CleaningService[] = [
     id: "deep-cleaning",
     slug: "deep-cleaning",
     title: "Townhouse & Residential Projects",
-    category: "specialized",
+    category: "residential",
     shortDescription: "Consistent, detail-focused cleaning for townhouse communities and new residential builds.",
     fullDescription: "We deliver a reliable finish across individual units and shared spaces, helping builders and property teams meet presentation and turnover standards.",
     features: [
@@ -81,7 +97,7 @@ export const servicesData: CleaningService[] = [
     id: "move-in-out",
     slug: "move-in-out-cleaning",
     title: "Final Handover Cleaning",
-    category: "specialized",
+    category: "residential",
     shortDescription: "A final presentation clean for inspections, handovers, occupancy, and new homeowners.",
     fullDescription: "We prepare completed spaces for the moment they are shown, inspected, handed over, or occupied, with careful attention to every visible detail.",
     features: [

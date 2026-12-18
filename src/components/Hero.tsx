@@ -55,11 +55,11 @@ export const Hero = ({ onQuoteClick }: HeroProps) => (
           </Button>
 
           <a
-            href="mailto:admin@idcleaningsolutions.ca"
+            href={`mailto:${businessConfig.contact.email}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-azure"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-            admin@idcleaningsolutions.ca
+            {businessConfig.contact.email}
           </a>
         </div>
       </div>

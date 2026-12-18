@@ -29,6 +29,11 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
     location: '',
     preferredDate: '',
     message: '',
+    businessName: '',
+    premisesType: '',
+    cleaningFrequency: '',
+    preferredTime: '',
+    commercialRequirements: '',
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteFormData, string>>>({});
@@ -89,10 +94,24 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
       newErrors.propertyType = 'Please choose a property type.';
     }
 
-    if (formData.email && formData.email.trim() !== '') {
+    if (!formData.email.trim()) {
+      newErrors.email = 'Please provide an email address.';
+    } else {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(formData.email.trim())) {
-        newErrors.email = 'Please provide a valid email address, or leave blank.';
+        newErrors.email = 'Please provide a valid email address.';
+      }
+    }
+
+    if (formData.propertyType === 'Commercial') {
+      if (!formData.premisesType?.trim()) {
+        newErrors.premisesType = 'Please describe the type of premises.';
+      }
+      if (!formData.cleaningFrequency?.trim()) {
+        newErrors.cleaningFrequency = 'Please choose a cleaning frequency.';
+      }
+      if (!formData.preferredTime?.trim()) {
+        newErrors.preferredTime = 'Please choose a preferred cleaning time.';
       }
     }
 
@@ -143,6 +162,11 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
         location: '',
         preferredDate: '',
         message: '',
+        businessName: '',
+        premisesType: '',
+        cleaningFrequency: '',
+        preferredTime: '',
+        commercialRequirements: '',
       });
       setErrors({});
       setSubmittedAttempt(false);
@@ -192,7 +216,7 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
       <div>
         <h3 className="text-[21px] font-bold text-navy sm:text-[23px]">Request a Quotation</h3>
         <p className="mt-1.5 max-w-[46ch] text-[13.5px] leading-[1.6] text-muted">
-          Complete the details below. Submitting sends your enquiry directly to our team by email.
+          Complete the details below. Submitting is an enquiry for a quotation, not a confirmed booking.
         </p>
       </div>
 
@@ -345,11 +369,12 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="email" className={labelClass}>
-              Email address <span className="font-normal normal-case tracking-normal text-navy/70">(optional)</span>
+              Email address <span className="text-red-500">*</span>
             </label>
             <input
               id="email"
               type="email"
+              required
               maxLength={254}
               autoComplete="email"
               value={formData.email}
@@ -380,6 +405,90 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
           </div>
         </div>
 
+        {formData.propertyType === 'Commercial' ? (
+          <div className="space-y-4 rounded-md border border-navy/10 bg-ivory/60 p-4">
+            <p className="text-[12.5px] font-semibold text-navy">Commercial cleaning details</p>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="businessName" className={labelClass}>Business or office name</label>
+                <input
+                  id="businessName"
+                  type="text"
+                  maxLength={150}
+                  value={formData.businessName}
+                  onChange={(event) => handleInputChange('businessName', event.target.value)}
+                  placeholder="Business name"
+                  className={controlClass(false)}
+                />
+              </div>
+              <div>
+                <label htmlFor="premisesType" className={labelClass}>Type of premises <span className="text-red-500">*</span></label>
+                <input
+                  id="premisesType"
+                  type="text"
+                  required
+                  maxLength={150}
+                  value={formData.premisesType}
+                  onChange={(event) => handleInputChange('premisesType', event.target.value)}
+                  placeholder="Office, retail, facility..."
+                  aria-invalid={Boolean(errors.premisesType)}
+                  className={controlClass(Boolean(errors.premisesType))}
+                />
+                {errors.premisesType ? <p className="mt-1 text-[12px] text-red-600">{errors.premisesType}</p> : null}
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="cleaningFrequency" className={labelClass}>Cleaning frequency <span className="text-red-500">*</span></label>
+                <select
+                  id="cleaningFrequency"
+                  required
+                  value={formData.cleaningFrequency}
+                  onChange={(event) => handleInputChange('cleaningFrequency', event.target.value)}
+                  className={`${controlClass(Boolean(errors.cleaningFrequency))} cursor-pointer`}
+                >
+                  <option value="">Select frequency</option>
+                  <option value="One-time service">One-time service</option>
+                  <option value="Weekly">Weekly</option>
+                  <option value="Several times per week">Several times per week</option>
+                  <option value="Daily">Daily</option>
+                  <option value="Custom schedule">Custom schedule</option>
+                </select>
+                {errors.cleaningFrequency ? <p className="mt-1 text-[12px] text-red-600">{errors.cleaningFrequency}</p> : null}
+              </div>
+              <div>
+                <label htmlFor="preferredTime" className={labelClass}>Preferred cleaning time <span className="text-red-500">*</span></label>
+                <select
+                  id="preferredTime"
+                  required
+                  value={formData.preferredTime}
+                  onChange={(event) => handleInputChange('preferredTime', event.target.value)}
+                  className={`${controlClass(Boolean(errors.preferredTime))} cursor-pointer`}
+                >
+                  <option value="">Select a time</option>
+                  <option value="Daytime">Daytime</option>
+                  <option value="After hours">After hours</option>
+                  <option value="Overnight">Overnight</option>
+                  <option value="Custom access schedule">Custom access schedule</option>
+                </select>
+                {errors.preferredTime ? <p className="mt-1 text-[12px] text-red-600">{errors.preferredTime}</p> : null}
+              </div>
+            </div>
+            <div>
+              <label htmlFor="commercialRequirements" className={labelClass}>Commercial requirements</label>
+              <textarea
+                id="commercialRequirements"
+                rows={3}
+                maxLength={2000}
+                value={formData.commercialRequirements}
+                onChange={(event) => handleInputChange('commercialRequirements', event.target.value)}
+                placeholder="Approximate size, access instructions, washrooms, kitchens, floors, security, or overnight requirements"
+                className={`${controlClass(false)} resize-none`}
+              />
+            </div>
+          </div>
+        ) : null}
+
         <div>
           <label htmlFor="message" className={labelClass}>
             Project details <span className="font-normal normal-case tracking-normal text-navy/70">(optional)</span>
@@ -396,6 +505,11 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
         </div>
 
         <div className="pt-1">
+          <p className="mb-3 text-[12px] leading-[1.6] text-muted">
+            By submitting this enquiry, you agree that ID Cleaning Solutions may use the information provided only to
+            respond to your request and prepare a quotation. This does not subscribe you to marketing emails.
+            Please see our <a href="/privacy" className="font-semibold text-navy underline">Privacy Policy</a>.
+          </p>
           <button
             type="submit"
             disabled={isSending}

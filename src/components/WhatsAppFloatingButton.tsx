@@ -1,9 +1,18 @@
 import { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
+import { businessConfig } from '../config/business';
 
 const contacts = [
-  { name: 'Dinesh Mazorodze', number: '14169909420', display: '+1 (416) 990-9420' },
-  { name: 'Innocent Chirombe', number: '14372439114', display: '+1 (437) 243-9114' },
+  {
+    name: businessConfig.ceo,
+    number: businessConfig.contact.whatsappNumber.replace(/\D/g, ''),
+    display: businessConfig.contact.whatsappDisplay,
+  },
+  {
+    name: businessConfig.managingDirector,
+    number: businessConfig.contact.secondaryWhatsappNumber.replace(/\D/g, ''),
+    display: businessConfig.contact.secondaryWhatsappDisplay,
+  },
 ];
 
 interface WhatsAppFloatingButtonProps {
@@ -22,7 +31,7 @@ export const WhatsAppFloatingButton = (_props: WhatsAppFloatingButtonProps) => {
             <a
               key={c.number}
               href={`https://wa.me/${c.number}?text=${encodeURIComponent(
-                `Hello ${c.name}, I would like to inquire about ID Cleaning Solutions services in North York, Toronto.`
+                `Hello ${c.name}, I would like to inquire about ${businessConfig.companyName} services in ${businessConfig.location}.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

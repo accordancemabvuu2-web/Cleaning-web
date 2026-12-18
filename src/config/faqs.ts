@@ -33,6 +33,6 @@ export const faqsData: FAQItem[] = [
   {
     id: "areas-served",
     question: "Which areas do you serve?",
-    answer: "We are based at 509-16 Carluke Cres, North York, ON M2L 2H9, and serve project sites throughout Toronto, North York, Scarborough, Etobicoke, Vaughan, Richmond Hill, Markham, and the surrounding GTA."
+    answer: "We serve residential and commercial customers throughout North York, Toronto, Scarborough, Etobicoke, Vaughan, Richmond Hill, Markham, and the surrounding GTA. The service-area postal code is M2L 2H9."
   }
 ];

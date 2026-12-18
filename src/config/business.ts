@@ -13,6 +13,7 @@ export interface SocialLinks {
 
 export interface BusinessConfig {
   companyName: string;
+   ceo: string;
   managingDirector: string;
   tagline: string;
   taglineSubtitle: string;
@@ -30,6 +31,8 @@ export interface BusinessConfig {
      */
     whatsappNumber: string;
     whatsappDisplay: string;
+    secondaryWhatsappNumber: string;
+    secondaryWhatsappDisplay: string;
     
     /**
      * Standard telephone display and tel: link format
@@ -60,6 +63,7 @@ export interface BusinessConfig {
 
 export const businessConfig: BusinessConfig = {
   companyName: "ID Cleaning Solutions",
+  ceo: 'Dinesh Mazorodze',
   managingDirector: "Innocent Chirombe",
   tagline: "Built Clean. Ready for What's Next.",
   taglineSubtitle: "Professional Cleaning Services in North York, Toronto, Ontario, Canada",
@@ -85,20 +89,22 @@ export const businessConfig: BusinessConfig = {
     ],
   },
   contact: {
-    whatsappNumber: "14372439114",
-    whatsappDisplay: "+1 (437) 243-9114",
+    whatsappNumber: "14169909420",
+    whatsappDisplay: "+1 (416) 990-9420",
+    secondaryWhatsappNumber: "14372439114",
+    secondaryWhatsappDisplay: "+1 (437) 243-9114",
     
     // Telephone number
-    phoneNumber: "+14372439114",
+        phoneNumber: "+14372439114",
     phoneDisplay: "+1 (437) 243-9114",
-    secondPhoneNumber: "+14169909460",
-    secondPhoneDisplay: "+1 (416) 990-9460",
+      secondPhoneNumber: "+14169909420",
+    secondPhoneDisplay: "+1 (416) 990-9420",
     
     // Email address
     email: "admin@idcleaningsolutions.ca",
     
-    // Business address
-    physicalAddress: "509-16 Carluke Cres, North York, Toronto, ON M2L 2H9",
+    // Public service-area postal code, not a claimed registered office address
+    physicalAddress: "M2L 2H9"
   },
   operatingHours: {
     weekdays: "Monday – Friday: 7:30 AM – 5:30 PM",

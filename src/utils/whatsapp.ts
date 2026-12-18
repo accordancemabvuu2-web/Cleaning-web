@@ -14,10 +14,15 @@ export function sanitizeWhatsAppNumber(num: string): string {
 export interface QuoteFormData {
   fullName: string;
   phoneNumber: string;
-  email?: string;
+  email: string;
   service: string;
   propertyType: 'Residential' | 'Commercial';
   location: string;
   preferredDate?: string;
   message?: string;
+  businessName?: string;
+  premisesType?: string;
+  cleaningFrequency?: string;
+  preferredTime?: string;
+  commercialRequirements?: string;
 }

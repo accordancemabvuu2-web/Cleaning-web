@@ -104,11 +104,20 @@ export const Footer = ({ onSelectService }: FooterProps) => (
               className="flex items-start gap-2.5 transition-colors hover:text-white"
             >
               <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>WhatsApp inquiry</span>
+              <span>WhatsApp {businessConfig.contact.whatsappDisplay}</span>
+            </a>
+            <a
+              href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.secondaryWhatsappNumber)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-2.5 transition-colors hover:text-white"
+            >
+              <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>WhatsApp {businessConfig.contact.secondaryWhatsappDisplay}</span>
             </a>
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{businessConfig.contact.physicalAddress}</span>
+              <span>Serving {businessConfig.location.fullDisplay} - {businessConfig.contact.physicalAddress}</span>
             </p>
           </div>
         </div>
@@ -118,7 +127,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <p>
           &copy; {new Date().getFullYear()} {businessConfig.companyName}. All rights reserved.
         </p>
-        <p>Serving North York, Toronto, Ontario, Canada - M2L 2H9</p>
+        <p>Serving {businessConfig.location.fullDisplay} - {businessConfig.contact.physicalAddress}</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
