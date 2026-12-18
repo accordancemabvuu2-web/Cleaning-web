@@ -1,46 +1,48 @@
-import type { MouseEvent } from 'react';
-import { MessageCircle } from 'lucide-react';
-import { businessConfig, isWhatsAppConfigured } from '../config/business';
-import { sanitizeWhatsAppNumber } from '../utils/whatsapp';
+import { useState } from 'react';
+import { MessageCircle, X } from 'lucide-react';
+
+const contacts = [
+  { name: 'Dinesh Mazorodze', number: '14169909420', display: '+1 (416) 990-9420' },
+  { name: 'Innocent Chirombe', number: '14372439114', display: '+1 (437) 243-9114' },
+];
 
 interface WhatsAppFloatingButtonProps {
   onQuoteClick: () => void;
 }
 
-/**
- * Persistent WhatsApp route. It is a secondary contact option, so it stays
- * quieter than the quotation form: a labelled pill on desktop, a single
- * circular control on small screens.
- */
-export const WhatsAppFloatingButton = ({ onQuoteClick }: WhatsAppFloatingButtonProps) => {
-  const isConfigured = isWhatsAppConfigured(businessConfig.contact.whatsappNumber);
-
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!isConfigured) {
-      event.preventDefault();
-      onQuoteClick();
-    }
-  };
-
-  const targetHref = isConfigured
-    ? `https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.whatsappNumber)}?text=${encodeURIComponent(
-        `Hello ${businessConfig.companyName}, I would like to inquire about your post-construction cleaning services in the Toronto area.`
-      )}`
-    : '#contact';
+export const WhatsAppFloatingButton = (_props: WhatsAppFloatingButtonProps) => {
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <aside aria-label="Quick contact">
-      <a
-        href={targetHref}
-        onClick={handleClick}
-        target={isConfigured ? '_blank' : undefined}
-        rel={isConfigured ? 'noopener noreferrer' : undefined}
+    <aside aria-label="Quick contact" className="fixed bottom-5 right-5 z-40 sm:bottom-6 sm:right-6">
+      {isOpen && (
+        <div className="mb-3 w-64 rounded-2xl bg-white p-3 shadow-elevated">
+          <p className="px-2 pb-2 text-[13px] font-semibold text-navy">Chat on WhatsApp</p>
+          {contacts.map((c) => (
+            <a
+              key={c.number}
+              href={`https://wa.me/${c.number}?text=${encodeURIComponent(
+                `Hello ${c.name}, I would like to inquire about ID Cleaning Solutions services in North York, Toronto.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-xl px-2 py-2 hover:bg-ivory"
+            >
+              <span className="block text-[13px] font-semibold text-navy">{c.name}</span>
+              <span className="block text-[12px] text-navy/60">{c.display}</span>
+            </a>
+          ))}
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
         aria-label="Contact the team on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-3.5 text-[13px] font-semibold text-white shadow-elevated transition-colors hover:bg-azure sm:bottom-6 sm:right-6"
+        className="ml-auto flex items-center gap-2 rounded-full bg-navy px-4 py-3.5 text-[13px] font-semibold text-white shadow-elevated transition-colors hover:bg-azure"
       >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
+        {isOpen ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
         <span className="hidden sm:inline">WhatsApp</span>
-      </a>
+      </button>
     </aside>
   );
 };

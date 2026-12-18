@@ -1,6 +1,5 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { businessConfig, isEmailConfigured, isWhatsAppConfigured } from '../config/business';
-import { sanitizeWhatsAppNumber } from '../utils/whatsapp';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { businessConfig, isEmailConfigured } from '../config/business';
 import { Container } from './ui/Container';
 import { Reveal } from './ui/Reveal';
 import { QuoteForm } from './QuoteForm';
@@ -13,7 +12,6 @@ const termClass =
   'flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy/70';
 const valueClass = 'mt-1.5 pl-[22px]';
 export const Contact = ({ selectedService }: ContactProps) => {
-  const whatsappAvailable = isWhatsAppConfigured(businessConfig.contact.whatsappNumber);
   const emailAvailable = isEmailConfigured(businessConfig.contact.email);
 
   return (
@@ -45,34 +43,21 @@ export const Contact = ({ selectedService }: ContactProps) => {
                     <Phone className="h-3.5 w-3.5 shrink-0 text-azure" aria-hidden="true" />
                     Telephone
                   </dt>
-                  <dd className={valueClass}>
+                  <dd className={`${valueClass} space-y-1.5`}>
                     <a
-                      href={`tel:${businessConfig.contact.phoneNumber}`}
-                      className="tabular text-[14px] font-semibold text-navy transition-colors hover:text-azure"
+                      href="tel:+14372439114"
+                      className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
                     >
-                      {businessConfig.contact.phoneDisplay}
+                      Innocent: +1 (437) 243-9114
+                    </a>
+                    <a
+                      href="tel:+14169909420"
+                      className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
+                    >
+                      Dinesh: +1 (416) 990-9420
                     </a>
                   </dd>
                 </div>
-
-                {whatsappAvailable ? (
-                  <div className="py-3.5">
-                    <dt className={termClass}>
-                      <MessageCircle className="h-3.5 w-3.5 shrink-0 text-azure" aria-hidden="true" />
-                      WhatsApp
-                    </dt>
-                    <dd className={valueClass}>
-                      <a
-                        href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.whatsappNumber)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="tabular text-[14px] font-semibold text-navy transition-colors hover:text-azure"
-                      >
-                        {businessConfig.contact.whatsappDisplay}
-                      </a>
-                    </dd>
-                  </div>
-                ) : null}
 
                 {emailAvailable ? (
                   <div className="py-3.5">
@@ -122,13 +107,16 @@ export const Contact = ({ selectedService }: ContactProps) => {
               </dl>
             </Reveal>
 
-            <Reveal delay={60}>
+                        <Reveal delay={60}>
               <h3 className="mt-7 text-[15px] font-bold text-navy">Service area</h3>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
-                Our project cleaning teams serve new builds and residential developments throughout the Toronto area,
-                including:
+                Our project cleaning teams serve new builds and residential developments throughout{' '}
+                <strong className="font-bold text-black">
+                  the Greater Toronto Area and within 100 km of Toronto
+                </strong>
+                , including:
               </p>
-              <p className="mt-2 text-[13px] leading-[1.9] text-navy/80">
+              <p className="mt-2 text-[14px] font-bold leading-[1.9] text-navy">
                 {businessConfig.location.suburbsServed.join(', ')}
               </p>
             </Reveal>

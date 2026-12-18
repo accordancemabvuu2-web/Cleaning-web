@@ -7,7 +7,7 @@ import { SectionIntro } from './ui/SectionIntro';
 const Stars = ({ rating }: { rating: number }) => (
   <div className="flex items-center gap-0.5" role="img" aria-label={`Rated ${rating} out of 5`}>
     {Array.from({ length: rating }).map((_, index) => (
-      <Star key={index} className="h-3.5 w-3.5 fill-azure text-azure" aria-hidden="true" />
+      <Star key={index} className="h-3.5 w-3.5 fill-[#FFB800] text-[#FFB800]" aria-hidden="true" />
     ))}
   </div>
 );

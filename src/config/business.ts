@@ -36,6 +36,8 @@ export interface BusinessConfig {
      */
     phoneNumber: string;
     phoneDisplay: string;
+    secondPhoneNumber: string;
+    secondPhoneDisplay: string;
     
     /**
      * Official business contact email
@@ -57,25 +59,29 @@ export interface BusinessConfig {
 }
 
 export const businessConfig: BusinessConfig = {
-  companyName: "ID TID SERVICES INC.",
+  companyName: "ID Cleaning Solutions",
   managingDirector: "Innocent Chirombe",
   tagline: "Built Clean. Ready for What's Next.",
-  taglineSubtitle: "Post-Construction Cleaning in the Toronto Area",
+  taglineSubtitle: "Professional Cleaning Services in North York, Toronto, Ontario, Canada",
   shortDescription:
-    "We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects across the Toronto area.",
+    "Professional cleaning services in North York, Toronto, Ontario, Canada. We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial overnight contract cleaning for businesses.",
   location: {
-    city: "Toronto",
+    city: "North York, Toronto",
     country: "Canada",
-    fullDisplay: "Toronto Area, Ontario",
+    fullDisplay: "North York, Toronto, Ontario, Canada",
     suburbsServed: [
       "Toronto",
-      "North York",
-      "Scarborough",
-      "Etobicoke",
+      "Mississauga",
+      "Brampton",
       "Vaughan",
-      "Richmond Hill",
       "Markham",
-      "Greater Toronto Area"
+      "Richmond Hill",
+      "Oakville",
+      "Burlington",
+      "Pickering",
+      "Ajax",
+      "Whitby",
+      "Oshawa"
     ],
   },
   contact: {
@@ -85,9 +91,11 @@ export const businessConfig: BusinessConfig = {
     // Telephone number
     phoneNumber: "+14372439114",
     phoneDisplay: "+1 (437) 243-9114",
+    secondPhoneNumber: "+14169909460",
+    secondPhoneDisplay: "+1 (416) 990-9460",
     
     // Email address
-    email: "dhdone2@gmail.com",
+    email: "admin@idcleaningsolutions.ca",
     
     // Business address
     physicalAddress: "509-16 Carluke Cres, North York, Toronto, ON M2L 2H9",

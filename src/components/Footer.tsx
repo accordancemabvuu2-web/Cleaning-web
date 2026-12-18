@@ -16,7 +16,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
             <img
-              src="/id-tid-logo.jpeg"
+              src="/blue_logo.png"
               alt=""
               width={48}
               height={48}
@@ -24,15 +24,14 @@ export const Footer = ({ onSelectService }: FooterProps) => (
               className="h-12 w-12 rounded-full bg-white object-contain"
             />
             <span className="leading-none">
-              <span className="block text-[18px] font-extrabold tracking-[-0.02em]">ID TID</span>
+              <span className="block text-[18px] font-extrabold tracking-[-0.02em]">ID Cleaning</span>
               <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-[#A9C4F0]">
-                Services Inc.
+                Solutions
               </span>
             </span>
           </div>
           <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-white/75">
-            {businessConfig.tagline} Professional post-construction cleaning for new buildings, high-rise
-            developments, townhouses, and large-scale residential projects across the GTA.
+            {businessConfig.tagline} Professional post-construction cleaning for new buildings, high-rise and townhouse projects, plus office and commercial overnight contract cleaning.
           </p>
         </div>
 
@@ -79,10 +78,18 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <div className="lg:col-span-3">
           <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A9C4F0]">Contact</h2>
           <div className="mt-3 space-y-2.5 text-[13.5px] text-white/75">
-            <a href={`tel:${businessConfig.contact.phoneNumber}`} className="flex items-start gap-2.5 transition-colors hover:text-white">
+            <div className="flex items-start gap-2.5">
               <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="tabular">{businessConfig.contact.phoneDisplay}</span>
-            </a>
+              <span className="tabular">
+                <a href={`tel:${businessConfig.contact.phoneNumber}`} className="transition-colors hover:text-white">
+                  {businessConfig.contact.phoneDisplay}
+                </a>
+                {' / '}
+                <a href={`tel:${businessConfig.contact.secondPhoneNumber}`} className="transition-colors hover:text-white">
+                  {businessConfig.contact.secondPhoneDisplay}
+                </a>
+              </span>
+            </div>
             <a
               href={`mailto:${businessConfig.contact.email}`}
               className="flex items-start gap-2.5 break-all transition-colors hover:text-white"
@@ -111,6 +118,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <p>
           &copy; {new Date().getFullYear()} {businessConfig.companyName}. All rights reserved.
         </p>
+        <p>Serving North York, Toronto, Ontario, Canada - M2L 2H9</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

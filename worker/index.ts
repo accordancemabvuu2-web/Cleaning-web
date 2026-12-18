@@ -18,7 +18,7 @@ interface ContactPayload {
   website?: string;
 }
 
-const DEFAULT_RECIPIENT = "accordancemabvuu@gmail.com";
+const DEFAULT_RECIPIENT = "admin@idcleaningsolutions.ca";
 const MAX_BODY_LENGTH = 20_000;
 const limits = {
   fullName: 100,
