@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { ChevronDown, MessageCircle, Phone } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { faqsData } from '../config/faqs';
-import { businessConfig } from '../config/business';
-import { sanitizeWhatsAppNumber } from '../utils/whatsapp';
 import { Container } from './ui/Container';
 import { Reveal } from './ui/Reveal';
 
@@ -24,25 +22,17 @@ export const FAQ = () => {
             </p>
 
             <div className="mt-7 border-t border-navy/10 pt-5">
-              <h3 className="text-[13.5px] font-bold text-navy">Still have a question?</h3>
-              <div className="mt-2.5 flex flex-col gap-2">
-                <a
-                  href={`tel:${businessConfig.contact.phoneNumber}`}
-                  className="inline-flex w-fit items-center gap-2 text-[13.5px] font-medium text-navy transition-colors hover:text-azure"
-                >
-                  <Phone className="h-3.5 w-3.5 text-azure" aria-hidden="true" />
-                  {businessConfig.contact.phoneDisplay}
-                </a>
-                <a
-                  href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.whatsappNumber)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-fit items-center gap-2 text-[13.5px] font-medium text-navy transition-colors hover:text-azure"
-                >
-                  <MessageCircle className="h-3.5 w-3.5 text-azure" aria-hidden="true" />
-                  Message us on WhatsApp
-                </a>
-              </div>
+              <h3 className="text-[13.5px] font-bold text-navy">Not sure what your project needs?</h3>
+              <p className="mt-1.5 max-w-[34ch] text-[13.5px] leading-[1.65] text-muted">
+                Tell us about the site and we will recommend the right clean for handover.
+              </p>
+              <a
+                href="#contact"
+                className="mt-4 inline-flex items-center rounded-full bg-navy px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-azure"
+              >
+                Get a Free Quote
+              </a>
+              <p className="mt-3 text-[12px] text-muted">Serving Toronto and the GTA</p>
             </div>
           </div>
 

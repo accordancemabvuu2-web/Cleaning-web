@@ -57,12 +57,19 @@ export const Navbar = ({ onQuoteClick }: NavbarProps) => {
             className="flex shrink-0 items-center gap-2.5"
             aria-label={`${businessConfig.companyName} — back to top`}
           >
+            <img
+              src="/blue_logo.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full object-contain"
+            />
             <span className="leading-none">
               <span className="block text-[17px] font-extrabold tracking-[-0.02em] text-navy sm:text-[19px]">
-                ID Cleaning
+                {businessConfig.companyName.split(' ').slice(0, 2).join(' ')}
               </span>
-              <span className="mt-1 block text-[8px] font-bold normal-case tracking-[0.2em] text-navy/70 sm:text-[9px]">
-                Solutions
+              <span className="mt-1 block text-[8px] font-bold uppercase tracking-[0.2em] text-navy/70 sm:text-[9px]">
+                {businessConfig.companyName.split(' ').slice(2).join(' ')}
               </span>
             </span>
           </a>
@@ -115,7 +122,7 @@ export const Navbar = ({ onQuoteClick }: NavbarProps) => {
       {isMenuOpen ? (
         <div className="fixed inset-0 z-[70] flex flex-col bg-ivory lg:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
           <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-navy/10 px-5 sm:h-[76px] sm:px-8">
-            <span className="text-[17px] font-extrabold tracking-[-0.02em] text-navy">ID Cleaning Solutions</span>
+         <span className="text-[17px] font-extrabold tracking-[-0.02em] text-navy">{businessConfig.companyName}</span>
             <button
               type="button"
               onClick={() => setIsMenuOpen(false)}

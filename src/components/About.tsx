@@ -81,17 +81,6 @@ export const About = () => (
               ))}
             </ul>
           </Reveal>
-
-          <dl className="mt-6 grid grid-cols-1 gap-3 text-[13px] sm:grid-cols-2">
-            <div>
-              <dt className="font-semibold uppercase tracking-[0.14em] text-navy/70">Managing director</dt>
-              <dd className="mt-1 font-medium text-navy">{businessConfig.managingDirector}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold uppercase tracking-[0.14em] text-navy/70">Based in</dt>
-              <dd className="mt-1 font-medium text-navy">{businessConfig.location.fullDisplay}</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </Container>

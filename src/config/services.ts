@@ -13,6 +13,22 @@ export interface CleaningService {
 }
 
 export const servicesData: CleaningService[] = [
+    {
+    id: "after-hours-janitorial",
+    slug: "after-hours-janitorial",
+    title: "After-Hours Janitorial Cleaning",
+    category: "commercial",
+    shortDescription: "Overnight cleaning for offices and medical clinics, ready before your team arrives in the morning.",
+    fullDescription: "We clean your office or clinic after closing hours so your staff and clients walk into a spotless space every morning, with zero disruption to your workday.",
+    features: [
+      "Offices, clinics, and medical practices",
+      "Evening and overnight scheduling",
+      "Desks, washrooms, and common areas",
+      "Ready before opening, every morning"
+    ],
+    image: images.afterHoursJanitorial,
+    badge: "Overnight service"
+  },
   {
     id: "commercial-office",
     slug: "commercial-office-cleaning",

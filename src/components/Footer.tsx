@@ -15,15 +15,23 @@ export const Footer = ({ onSelectService }: FooterProps) => (
       <div className="grid grid-cols-1 gap-9 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
+            <img
+              src="/blue_logo.png"
+              alt=""
+              width={48}
+              height={48}
+              loading="lazy"
+              className="h-12 w-12 rounded-full bg-white object-contain"
+            />
             <span className="leading-none">
               <span className="block text-[18px] font-extrabold tracking-[-0.02em]">ID Cleaning</span>
-              <span className="mt-1 block text-[9px] font-bold normal-case tracking-[0.2em] text-[#A9C4F0]">
+              <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-[#A9C4F0]">
                 Solutions
               </span>
             </span>
           </div>
           <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-white/75">
-            {businessConfig.tagline} Residential, office, and commercial cleaning across North York and the GTA, with recurring and agreed after-hours arrangements.
+            {businessConfig.tagline} Professional post-construction cleaning for new buildings, high-rise and townhouse projects, plus office and commercial overnight contract cleaning.
           </p>
         </div>
 
@@ -70,14 +78,18 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <div className="lg:col-span-3">
           <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A9C4F0]">Contact</h2>
           <div className="mt-3 space-y-2.5 text-[13.5px] text-white/75">
-            <a href={`tel:${businessConfig.contact.phoneNumber}`} className="flex items-start gap-2.5 transition-colors hover:text-white">
+            <div className="flex items-start gap-2.5">
               <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="tabular">{businessConfig.contact.phoneDisplay}</span>
-            </a>
-            <a href={`tel:${businessConfig.contact.secondaryPhoneNumber}`} className="flex items-start gap-2.5 transition-colors hover:text-white">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="tabular">{businessConfig.contact.secondaryPhoneDisplay}</span>
-            </a>
+              <span className="tabular">
+                <a href={`tel:${businessConfig.contact.phoneNumber}`} className="transition-colors hover:text-white">
+                  {businessConfig.contact.phoneDisplay}
+                </a>
+                {' / '}
+                <a href={`tel:${businessConfig.contact.secondPhoneNumber}`} className="transition-colors hover:text-white">
+                  {businessConfig.contact.secondPhoneDisplay}
+                </a>
+              </span>
+            </div>
             <a
               href={`mailto:${businessConfig.contact.email}`}
               className="flex items-start gap-2.5 break-all transition-colors hover:text-white"
@@ -105,21 +117,17 @@ export const Footer = ({ onSelectService }: FooterProps) => (
             </a>
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Serving North York, Toronto, Ontario, Canada - M2L 2H9</span>
+              <span>Serving {businessConfig.location.fullDisplay} - {businessConfig.contact.physicalAddress}</span>
             </p>
           </div>
         </div>
       </div>
 
       <div className="flex flex-col items-start justify-between gap-3 pt-6 pr-16 text-[12px] text-white/60 sm:flex-row sm:items-center sm:pr-32">
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
-          <p>&copy; {new Date().getFullYear()} {businessConfig.companyName}. All rights reserved.</p>
-          <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
-            <a href="/privacy" className="hover:text-white hover:underline">Privacy Policy</a>
-            <a href="/terms" className="hover:text-white hover:underline">Terms of Use</a>
-            <a href="/cookies" className="hover:text-white hover:underline">Cookie Policy</a>
-          </nav>
-        </div>
+        <p>
+          &copy; {new Date().getFullYear()} {businessConfig.companyName}. All rights reserved.
+        </p>
+        <p>Serving {businessConfig.location.fullDisplay} - {businessConfig.contact.physicalAddress}</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

@@ -19,6 +19,13 @@ export interface SiteImage {
 }
 
 export const images = {
+   /** Three cleaners working through a finished, office after hours. */
+    afterHoursJanitorial: {
+    src: '/images/after-hours-janitorial.png',
+    alt: 'Cleaners working in a modern office after hours at night',
+    width: 1600,
+    height: 1067,
+  },
   /** Two cleaners working through a finished, furnished living room. */
   cleaningCrew: {
     src: '/images/cleaning-crew-living-room.jpg',

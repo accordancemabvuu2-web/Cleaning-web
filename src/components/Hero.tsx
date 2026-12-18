@@ -1,7 +1,6 @@
-import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { businessConfig } from '../config/business';
 import { images } from '../config/images';
-import { sanitizeWhatsAppNumber } from '../utils/whatsapp';
 import { Container } from './ui/Container';
 import { Button } from './ui/Button';
 
@@ -10,10 +9,10 @@ interface HeroProps {
 }
 
 const projectTypes = [
-  'Residential cleaning',
-  'Office cleaning',
-  'Commercial cleaning',
-  'Agreed overnight schedules',
+  'Post-construction cleaning',
+  'Office & commercial cleaning',
+  'Overnight contract cleaning',
+  'High-rise & townhouse projects',
 ];
 
 /**
@@ -56,13 +55,11 @@ export const Hero = ({ onQuoteClick }: HeroProps) => (
           </Button>
 
           <a
-            href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.whatsappNumber)}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`mailto:${businessConfig.contact.email}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-azure"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            WhatsApp {businessConfig.contact.whatsappDisplay}
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            {businessConfig.contact.email}
           </a>
         </div>
       </div>

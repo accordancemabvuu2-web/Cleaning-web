@@ -13,6 +13,7 @@ export interface SocialLinks {
 
 export interface BusinessConfig {
   companyName: string;
+   ceo: string;
   managingDirector: string;
   tagline: string;
   taglineSubtitle: string;
@@ -38,8 +39,8 @@ export interface BusinessConfig {
      */
     phoneNumber: string;
     phoneDisplay: string;
-    secondaryPhoneNumber: string;
-    secondaryPhoneDisplay: string;
+    secondPhoneNumber: string;
+    secondPhoneDisplay: string;
     
     /**
      * Official business contact email
@@ -62,24 +63,29 @@ export interface BusinessConfig {
 
 export const businessConfig: BusinessConfig = {
   companyName: "ID Cleaning Solutions",
+  ceo: 'Dinesh Mazorodze',
   managingDirector: "Innocent Chirombe",
   tagline: "Built Clean. Ready for What's Next.",
-  taglineSubtitle: "Residential and Commercial Cleaning in North York and Toronto",
+  taglineSubtitle: "Professional Cleaning Services in North York, Toronto, Ontario, Canada",
   shortDescription:
-    "Residential and commercial cleaning for homes, offices, and business premises in North York and across the Greater Toronto Area, with flexible scheduling including agreed after-hours and overnight arrangements.",
+    "Professional cleaning services in North York, Toronto, Ontario, Canada. We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial overnight contract cleaning for businesses.",
   location: {
-    city: "Toronto",
+    city: "North York, Toronto",
     country: "Canada",
     fullDisplay: "North York, Toronto, Ontario, Canada",
     suburbsServed: [
       "Toronto",
-      "North York",
-      "Scarborough",
-      "Etobicoke",
+      "Mississauga",
+      "Brampton",
       "Vaughan",
-      "Richmond Hill",
       "Markham",
-      "Greater Toronto Area"
+      "Richmond Hill",
+      "Oakville",
+      "Burlington",
+      "Pickering",
+      "Ajax",
+      "Whitby",
+      "Oshawa"
     ],
   },
   contact: {
@@ -89,10 +95,10 @@ export const businessConfig: BusinessConfig = {
     secondaryWhatsappDisplay: "+1 (437) 243-9114",
     
     // Telephone number
-    phoneNumber: "+14169909420",
-    phoneDisplay: "+1 (416) 990-9420",
-    secondaryPhoneNumber: "+14372439114",
-    secondaryPhoneDisplay: "+1 (437) 243-9114",
+        phoneNumber: "+14372439114",
+    phoneDisplay: "+1 (437) 243-9114",
+      secondPhoneNumber: "+14169909420",
+    secondPhoneDisplay: "+1 (416) 990-9420",
     
     // Email address
     email: "admin@idcleaningsolutions.ca",

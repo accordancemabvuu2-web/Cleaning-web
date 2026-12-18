@@ -1,6 +1,5 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { businessConfig, isEmailConfigured, isWhatsAppConfigured } from '../config/business';
-import { sanitizeWhatsAppNumber } from '../utils/whatsapp';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { businessConfig, isEmailConfigured } from '../config/business';
 import { Container } from './ui/Container';
 import { Reveal } from './ui/Reveal';
 import { QuoteForm } from './QuoteForm';
@@ -13,7 +12,6 @@ const termClass =
   'flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy/70';
 const valueClass = 'mt-1.5 pl-[22px]';
 export const Contact = ({ selectedService }: ContactProps) => {
-  const whatsappAvailable = isWhatsAppConfigured(businessConfig.contact.whatsappNumber);
   const emailAvailable = isEmailConfigured(businessConfig.contact.email);
 
   return (
@@ -44,52 +42,21 @@ export const Contact = ({ selectedService }: ContactProps) => {
                     <Phone className="h-3.5 w-3.5 shrink-0 text-azure" aria-hidden="true" />
                     Telephone
                   </dt>
-                  <dd className={valueClass}>
-                    <span className="flex flex-col gap-1">
-                      <a
-                        href={`tel:${businessConfig.contact.secondaryPhoneNumber}`}
-                        className="tabular text-[14px] font-semibold text-navy transition-colors hover:text-azure"
-                      >
-                        {businessConfig.contact.secondaryPhoneDisplay}
-                      </a>
-                      <a
-                        href={`tel:${businessConfig.contact.phoneNumber}`}
-                        className="tabular text-[14px] font-semibold text-navy transition-colors hover:text-azure"
-                      >
-                        {businessConfig.contact.phoneDisplay}
-                      </a>
-                    </span>
+                  <dd className={`${valueClass} space-y-1.5`}>
+                  <a
+  href={`tel:${businessConfig.contact.phoneNumber}`}
+  className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
+>
+  {businessConfig.managingDirector.split(' ')[0]}: {businessConfig.contact.phoneDisplay}
+</a>
+<a
+  href={`tel:${businessConfig.contact.secondPhoneNumber}`}
+  className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
+>
+  {businessConfig.ceo.split(' ')[0]}: {businessConfig.contact.secondPhoneDisplay}
+</a>
                   </dd>
                 </div>
-
-                {whatsappAvailable ? (
-                  <div className="py-3.5">
-                    <dt className={termClass}>
-                      <MessageCircle className="h-3.5 w-3.5 shrink-0 text-azure" aria-hidden="true" />
-                      WhatsApp
-                    </dt>
-                    <dd className={`${valueClass} flex flex-col gap-1`}>
-                      <a
-                        href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.whatsappNumber)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="tabular text-[14px] font-semibold text-navy transition-colors hover:text-azure"
-                      >
-                        {businessConfig.contact.whatsappDisplay}
-                      </a>
-                      {isWhatsAppConfigured(businessConfig.contact.secondaryWhatsappNumber) ? (
-                        <a
-                          href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.secondaryWhatsappNumber)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="tabular text-[14px] font-semibold text-navy transition-colors hover:text-azure"
-                        >
-                          {businessConfig.contact.secondaryWhatsappDisplay}
-                        </a>
-                      ) : null}
-                    </dd>
-                  </div>
-                ) : null}
 
                 {emailAvailable ? (
                   <div className="py-3.5">
@@ -139,12 +106,16 @@ export const Contact = ({ selectedService }: ContactProps) => {
               </dl>
             </Reveal>
 
-            <Reveal delay={60}>
+                        <Reveal delay={60}>
               <h3 className="mt-7 text-[15px] font-bold text-navy">Service area</h3>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
-                Our cleaning teams serve residential, office, and commercial customers throughout North York and the Toronto area, including:
+                Our project cleaning teams serve new builds and residential developments throughout{' '}
+                <strong className="font-bold text-black">
+                  the Greater Toronto Area and within 100 km of Toronto
+                </strong>
+                , including:
               </p>
-              <p className="mt-2 text-[13px] leading-[1.9] text-navy/80">
+              <p className="mt-2 text-[14px] font-bold leading-[1.9] text-navy">
                 {businessConfig.location.suburbsServed.join(', ')}
               </p>
             </Reveal>
