@@ -16,7 +16,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
             <img
-              src="/blue_logo.png"
+              src="/file8.png"
               alt=""
               width={48}
               height={48}
@@ -31,7 +31,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
             </span>
           </div>
           <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-white/75">
-            {businessConfig.tagline} Professional post-construction cleaning for new buildings, high-rise and townhouse projects, plus office and commercial overnight contract cleaning.
+            {businessConfig.tagline} Professional post-construction cleaning for new buildings, high-rise and townhouse projects, plus office and commercial after-hours contract cleaning.
           </p>
         </div>
 

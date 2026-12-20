@@ -16,9 +16,9 @@ interface ServiceRowProps {
  */
 export const ServiceRow = ({ service, onSelect }: ServiceRowProps) => (
   <article className="group border-b border-navy/10 transition-colors duration-200 hover:bg-ivory/70">
-    <div className="grid grid-cols-[72px_1fr] items-start gap-x-4 gap-y-3 py-5 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-4 lg:py-6">
-      <div className="lg:col-span-2">
-        <div className="h-[72px] w-[72px] overflow-hidden bg-navy/5 lg:h-[74px] lg:w-[104px]">
+        <div className="grid grid-cols-[96px_1fr] items-start gap-x-4 gap-y-3 py-5 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-4 lg:py-6">
+  <div className="lg:col-span-2">
+    <div className="h-[96px] w-[96px] overflow-hidden rounded-xl bg-navy/5 lg:h-[110px] lg:w-[150px]">
           <img
             src={service.image.src}
             alt={service.image.alt}

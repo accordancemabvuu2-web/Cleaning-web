@@ -107,7 +107,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
             </Reveal>
 
                         <Reveal delay={60}>
-              <h3 className="mt-7 text-[15px] font-bold text-navy">Service area</h3>
+              <h3 className="mt-7 text-[15px] font-bold text-navy"></h3>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
                 Our project cleaning teams serve new builds and residential developments throughout{' '}
                 <strong className="font-bold text-black">
