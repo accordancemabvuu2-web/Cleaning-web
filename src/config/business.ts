@@ -66,13 +66,13 @@ export const businessConfig: BusinessConfig = {
   ceo: 'Dinesh Mazorodze',
   managingDirector: "Innocent Chirombe",
   tagline: "Built Clean. Ready for What's Next.",
-  taglineSubtitle: "Professional Cleaning Services in North York, Toronto, Ontario, Canada",
+  taglineSubtitle: "Professional Cleaning Services Across the Greater Toronto Area",
   shortDescription:
-    "Professional cleaning services in North York, Toronto, Ontario, Canada. We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial overnight contract cleaning for businesses.",
+    "We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial after-hours contract cleaning for businesses.",
   location: {
     city: "North York, Toronto",
     country: "Canada",
-    fullDisplay: "North York, Toronto, Ontario, Canada",
+    fullDisplay: "GREATER TORONTO AREA + 100 KM AROUND, CANADA",
     suburbsServed: [
       "Toronto",
       "Mississauga",

@@ -26,6 +26,13 @@ export const images = {
     width: 1600,
     height: 1067,
   },
+    /** One cleaner working through an office near the window. */
+    commercialOffice: {
+    src: '/images/commercial-office-cleaning.jpg',
+    alt: 'Cleaner vacuuming a modern office with desks and glass partitions',
+    width: 1600,
+    height: 1067,
+  },
   /** Two cleaners working through a finished, furnished living room. */
   cleaningCrew: {
     src: '/images/cleaning-crew-living-room.jpg',

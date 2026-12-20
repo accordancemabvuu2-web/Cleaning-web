@@ -41,16 +41,16 @@ export const About = () => (
       <div className="mt-9 grid grid-cols-1 gap-8 lg:mt-11 lg:grid-cols-12 lg:gap-10">
         <Reveal fade className="lg:col-span-5">
           <figure className="relative">
-            <img
-              src={images.residentialDevelopment.src}
-              alt={images.residentialDevelopment.alt}
-              width={images.residentialDevelopment.width}
-              height={images.residentialDevelopment.height}
-              loading="lazy"
-              decoding="async"
-              className="h-[300px] w-full object-cover object-[50%_42%] sm:h-[400px] lg:h-[452px]"
-            />
-          </figure>
+  <img
+    src={images.residentialDevelopment.src}
+    alt={images.residentialDevelopment.alt}
+    width={images.residentialDevelopment.width}
+    height={images.residentialDevelopment.height}
+    loading="lazy"
+    decoding="async"
+    className="h-[300px] w-full rounded-2xl object-cover object-[50%_42%] sm:h-[400px] lg:h-[452px]"
+  />
+</figure>
         </Reveal>
 
         <div className="lg:col-span-7">

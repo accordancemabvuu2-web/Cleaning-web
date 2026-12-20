@@ -26,17 +26,17 @@ export const Services = ({ onSelectService }: ServicesProps) => (
           </p>
         </div>
 
-        <Reveal fade className="lg:col-span-4">
-          <img
-            src={images.handoverKeys.src}
-            alt={images.handoverKeys.alt}
-            width={images.handoverKeys.width}
-            height={images.handoverKeys.height}
-            loading="lazy"
-            decoding="async"
-            className="h-[172px] w-full max-w-[440px] object-cover object-center sm:h-[196px] lg:h-[214px] lg:max-w-none"
-          />
-        </Reveal>
+       <Reveal fade className="lg:col-span-4">
+  <img
+    src={images.handoverKeys.src}
+    alt={images.handoverKeys.alt}
+    width={images.handoverKeys.width}
+    height={images.handoverKeys.height}
+    loading="lazy"
+    decoding="async"
+    className="h-[172px] w-full max-w-[440px] rounded-2xl object-cover object-center sm:h-[196px] lg:h-[214px] lg:max-w-none"
+  />
+</Reveal>
       </div>
 
       <Reveal className="mt-9 border-t border-navy/10 lg:mt-11" delay={40}>

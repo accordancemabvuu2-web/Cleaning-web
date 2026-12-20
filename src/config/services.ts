@@ -42,7 +42,7 @@ export const servicesData: CleaningService[] = [
       "Recurring cleaning contracts",
       "Agreed after-hours or overnight access"
     ],
-    image: images.highRise,
+    image: images.commercialOffice,
     badge: "Commercial"
   },
   {

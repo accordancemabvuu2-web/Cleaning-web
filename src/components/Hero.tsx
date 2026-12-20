@@ -11,7 +11,7 @@ interface HeroProps {
 const projectTypes = [
   'Post-construction cleaning',
   'Office & commercial cleaning',
-  'Overnight contract cleaning',
+  'After-hours contract cleaning',
   'High-rise & townhouse projects',
 ];
 
@@ -34,14 +34,14 @@ export const Hero = ({ onQuoteClick }: HeroProps) => (
       </div>
 
       {/* Caption surface attached to the photograph's lower-left edge */}
-      <div className="relative z-10 mt-6 sm:-mt-16 sm:max-w-[520px] sm:bg-ivory sm:px-7 sm:py-7 sm:shadow-subtle lg:-mt-24 lg:max-w-[660px] lg:px-9 lg:py-9">
+      <div className="relative z-10 mt-6 sm:-mt-16 sm:max-w-[520px] sm:bg-ivory sm:px-7 sm:py-7 sm:shadow-subtle lg:-mt-24 lg:max-w-[720px] lg:px-9 lg:py-9">
         <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-azure">
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
           {businessConfig.location.fullDisplay}
         </p>
 
         <h1 className="mt-4 text-[31px] font-extrabold leading-[1.06] tracking-[-0.035em] text-navy sm:text-[40px] lg:text-[46px]">
-          Professional Cleaning Services in North York, Toronto, Ontario, Canada
+         Cleaning Services Across the Greater Toronto Area
         </h1>
 
         <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.7] text-muted sm:text-base">
