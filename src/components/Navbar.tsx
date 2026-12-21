@@ -58,7 +58,7 @@ export const Navbar = ({ onQuoteClick }: NavbarProps) => {
             aria-label={`${businessConfig.companyName} — back to top`}
           >
             <img
-              src="/file8.png"
+              src="/id_logo.png"
               alt=""
               width={40}
               height={40}

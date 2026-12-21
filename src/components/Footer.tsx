@@ -16,7 +16,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
             <img
-              src="/file8.png"
+              src="/id_logo.png"
               alt=""
               width={48}
               height={48}
