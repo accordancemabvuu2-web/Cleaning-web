@@ -117,7 +117,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
             </a>
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Serving {businessConfig.contact.physicalAddress}</span>
+              <span>{businessConfig.contact.physicalAddress}</span>
             </p>
           </div>
         </div>
