@@ -127,7 +127,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <p>
           &copy; {new Date().getFullYear()} {businessConfig.companyName}. All rights reserved.
         </p>
-        <p>Serving {businessConfig.contact.physicalAddress}</p>
+        <p>{businessConfig.contact.physicalAddress}</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
