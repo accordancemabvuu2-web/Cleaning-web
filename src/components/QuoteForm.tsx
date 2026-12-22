@@ -202,7 +202,8 @@ export const QuoteForm = ({ preselectedService }: QuoteFormProps) => {
         <p className="mt-2 max-w-[46ch] text-[14px] leading-[1.7] text-muted">{successMessage}</p>
         <p className="mt-3 flex items-center gap-2 text-[13px] text-navy/70">
           <Phone className="h-3.5 w-3.5 text-azure" aria-hidden="true" />
-          Need to add something? Call {businessConfig.contact.phoneDisplay}.
+          Need to add something? Call {businessConfig.contact.phoneDisplay} - {' '}
+    {businessConfig.contact.secondPhoneDisplay}.
         </p>
         <Button variant="outline" className="mt-6" onClick={() => setIsSent(false)}>
           Send another request

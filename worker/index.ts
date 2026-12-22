@@ -242,7 +242,9 @@ export default {
 
     const submittedAt = new Date();
     const customerEmail = escapeHtml(data.email);
-    const preferredDate = data.preferredDate || "Not specified";
+    const preferredDate = data.preferredDate
+  ? data.preferredDate.split("-").reverse().join("-")
+  : "Not specified";
     const message = data.message || "No additional requirements provided";
     const commercialDetails = data.propertyType === "Commercial";
     const commercialRows = commercialDetails ? [

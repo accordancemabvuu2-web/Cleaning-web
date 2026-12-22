@@ -117,7 +117,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
             </a>
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Serving {businessConfig.location.fullDisplay} - {businessConfig.contact.physicalAddress}</span>
+              <span>Serving {businessConfig.contact.physicalAddress}</span>
             </p>
           </div>
         </div>
@@ -127,7 +127,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
         <p>
           &copy; {new Date().getFullYear()} {businessConfig.companyName}. All rights reserved.
         </p>
-        <p>Serving {businessConfig.location.fullDisplay} - {businessConfig.contact.physicalAddress}</p>
+        <p>Serving {businessConfig.contact.physicalAddress}</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

@@ -104,7 +104,7 @@ export const businessConfig: BusinessConfig = {
     email: "admin@idcleaningsolutions.ca",
     
     // Public service-area postal code, not a claimed registered office address
-    physicalAddress: "M2L 2H9"
+    physicalAddress: "509-16 Carluke Cres, M2L 2H9"
   },
   operatingHours: {
     weekdays: "Monday – Friday: 7:30 AM – 5:30 PM",

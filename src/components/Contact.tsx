@@ -85,7 +85,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
                       {businessConfig.location.fullDisplay}
                     </span>
                     <span className="mt-0.5 block text-[13px] leading-[1.6] text-muted">
-                      Service-area postal code: {businessConfig.contact.physicalAddress}
+                      <b>Address</b>: {businessConfig.contact.physicalAddress}
                     </span>
                   </dd>
                 </div>
@@ -114,8 +114,8 @@ export const Contact = ({ selectedService }: ContactProps) => {
                   the Greater Toronto Area and within 100 km of Toronto
                 </strong>
                 , including:
-              </p>
-              <p className="mt-2 text-[14px] font-bold leading-[1.9] text-navy">
+               </p>
+               <p className="mt-2 text-[14px] font-bold leading-[1.9] text-navy">
                 {businessConfig.location.suburbsServed.join(', ')}
               </p>
             </Reveal>
