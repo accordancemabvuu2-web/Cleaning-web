@@ -76,7 +76,7 @@ const PrivacyContent = () => (
     <p className="mt-6 text-[12px] text-muted">{updated}</p>
     <Section title="Who is responsible for this information">
       <p>{businessConfig.companyName} is responsible for personal information collected through this website and submitted enquiries.</p>
-      <p>Privacy questions or requests can be sent to <a href={`mailto:${businessConfig.contact.email}`}>{businessConfig.contact.email}</a>, or by telephone at <a href={`tel:${businessConfig.contact.phoneNumber}`}>{businessConfig.contact.phoneDisplay}</a>.</p>
+      <p>Privacy questions or requests can be sent to <a href={`mailto:${businessConfig.contact.email}`}>{businessConfig.contact.email}</a>, or by telephone at <a href={`tel:${businessConfig.contact.phoneNumber}`}>{businessConfig.contact.phoneDisplay}</a> or <a href={`tel:${businessConfig.contact.secondPhoneNumber}`}>{businessConfig.contact.secondPhoneDisplay}</a>.</p>
     </Section>
     <Section title="Information we collect">
       <p>Our quotation form may collect your name, telephone number, email address, service interest, property type, project location, preferred date and project details.</p>
@@ -136,7 +136,7 @@ const TermsContent = () => (
       <p>To the maximum extent permitted by law, the company is not liable for indirect, incidental or consequential losses arising from use of or inability to use this website. Nothing in these terms excludes or limits rights or remedies that cannot legally be excluded, including statutory consumer rights.</p>
     </Section>
     <Section title="Changes and contact">
-      <p>We may update these terms as the website or business changes. Continued use after an update means you accept the revised terms to the extent permitted by law. Questions: <a href={`mailto:${businessConfig.contact.email}`}>{businessConfig.contact.email}</a> or <a href={`tel:${businessConfig.contact.phoneNumber}`}>{businessConfig.contact.phoneDisplay}</a>.</p>
+      <p>We may update these terms as the website or business changes. Continued use after an update means you accept the revised terms to the extent permitted by law. Questions: <a href={`mailto:${businessConfig.contact.email}`}>{businessConfig.contact.email}</a> or <a href={`tel:${businessConfig.contact.phoneNumber}`}>{businessConfig.contact.phoneDisplay}</a> or <a href={`tel:${businessConfig.contact.secondPhoneNumber}`}>{businessConfig.contact.secondPhoneDisplay}</a>.</p>
     </Section>
   </>
 );

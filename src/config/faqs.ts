@@ -8,12 +8,12 @@ export const faqsData: FAQItem[] = [
   {
     id: "services-offered",
     question: "What cleaning services do you offer?",
-    answer: "We specialize in post-construction cleanup for new buildings, high-rise developments, townhouses, and large-scale residential projects across the Toronto area."
+   answer: "We specialize in post-construction cleanup for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial after-hours or overnight contract cleaning across the Greater Toronto Area."
   },
   {
     id: "homes-and-offices",
     question: "Do you clean both homes and offices?",
-    answer: "Yes. Our team is equipped for individual units, townhouse communities, high-rise developments, and large-scale residential projects, with scope and staffing tailored to the site."
+   answer: "Yes. Our team is equipped for individual units, townhouse communities, high-rise developments, large-scale residential projects, offices and commercial premises, with scope and staffing tailored to the site."
   },
   {
     id: "how-to-request-quote",
@@ -33,6 +33,6 @@ export const faqsData: FAQItem[] = [
   {
     id: "areas-served",
     question: "Which areas do you serve?",
-    answer: "We serve residential and commercial customers throughout North York, Toronto, Scarborough, Etobicoke, Vaughan, Richmond Hill, Markham, and the surrounding GTA. The service-area postal code is M2L 2H9."
+    answer: "We serve residential and commercial customers across the Greater Toronto Area and up to 100 km around, including Toronto, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville, Burlington, Pickering, Ajax, Whitby and Oshawa. The service-area postal code is M2L 2H9."
   }
 ];

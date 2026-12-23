@@ -21,9 +21,9 @@ export const Services = ({ onSelectService }: ServicesProps) => (
           <h2 className="max-w-[24ch] text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy sm:text-[34px] lg:text-[38px]">
             Cleaning for Homes and Businesses
           </h2>
-          <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.7] text-muted sm:text-base">
-            Residential, post-construction, office, and commercial cleaning in North York and Toronto. Businesses can arrange recurring service and agreed after-hours or overnight cleaning schedules that minimise disruption.
-          </p>
+         <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.7] text-muted sm:text-base">
+  Residential, post-construction, office, and commercial cleaning across the Greater Toronto Area. Businesses can arrange recurring service and agreed after-hours or overnight contract cleaning schedules that minimise disruption.
+</p>
         </div>
 
        <Reveal fade className="lg:col-span-4">
@@ -54,7 +54,7 @@ export const Services = ({ onSelectService }: ServicesProps) => (
               Need a customized cleaning schedule or unique commercial scope?
             </h3>
             <p className="mt-1 max-w-[62ch] text-[13px] leading-[1.6] text-muted">
-              We tailor team size, scheduling, and scope to your project requirements across the Toronto area.
+              We tailor team size, scheduling, and scope to your project requirements across the Greater Toronto Area.
             </p>
           </div>
           <button

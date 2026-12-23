@@ -68,9 +68,9 @@ export const businessConfig: BusinessConfig = {
   tagline: "Built Clean. Ready for What's Next.",
   taglineSubtitle: "Professional Cleaning Services Across the Greater Toronto Area",
   shortDescription:
-    "We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial after-hours contract cleaning for businesses.",
+    "We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial after-hours or overnight contract cleaning for businesses.",
   location: {
-    city: "North York, Toronto",
+    city: "Greater Toronto Area",
     country: "Canada",
     fullDisplay: "GREATER TORONTO AREA + 100 KM AROUND, CANADA",
     suburbsServed: [
@@ -110,7 +110,7 @@ export const businessConfig: BusinessConfig = {
     weekdays: "Monday – Friday: 7:30 AM – 5:30 PM",
     saturday: "Saturday: 8:00 AM – 3:00 PM",
     sunday: "Sunday: Available by prior appointment",
-    note: "Flexible scheduling across the Toronto area",
+    note: "Flexible scheduling across the Greater Toronto Area",
   },
   social: {
     // Unset accounts are automatically hidden in the UI

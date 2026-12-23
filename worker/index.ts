@@ -122,11 +122,11 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname !== "/api/contact") {
-      const pageMeta: Record<string, [string, string]> = {
-        "/privacy": ["Privacy Policy | ID Cleaning Solutions", "Privacy policy for ID Cleaning Solutions, professional cleaning services in North York, Toronto."],
-        "/terms": ["Terms of Service | ID Cleaning Solutions", "Terms of service for ID Cleaning Solutions, professional cleaning services in North York, Toronto."],
-        "/cookies": ["Cookie Policy | ID Cleaning Solutions", "Cookie policy for ID Cleaning Solutions, professional cleaning services in North York, Toronto."],
-      };
+     const pageMeta: Record<string, [string, string]> = {
+  "/privacy": ["Privacy Policy | ID Cleaning Solutions", "Privacy policy for ID Cleaning Solutions, cleaning services across the Greater Toronto Area."],
+  "/terms": ["Terms of Service | ID Cleaning Solutions", "Terms of service for ID Cleaning Solutions, cleaning services across the Greater Toronto Area."],
+  "/cookies": ["Cookie Policy | ID Cleaning Solutions", "Cookie policy for ID Cleaning Solutions, cleaning services across the Greater Toronto Area."],
+};
       const path = url.pathname.replace(/\/+$/, "") || "/";
       const isFile = /\.[a-z0-9]+$/i.test(path);
       if (path !== "/" && !pageMeta[path] && !isFile) {
