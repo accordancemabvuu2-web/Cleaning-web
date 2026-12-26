@@ -8,9 +8,9 @@ interface ServiceRowProps {
 
 export const ServiceRow = ({ service, onSelect }: ServiceRowProps) => (
   <article className="group border-b border-navy/10 transition-colors duration-200 hover:bg-ivory/70">
-        <div className="grid grid-cols-[96px_1fr] items-start gap-x-4 gap-y-3 py-5 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-4 lg:py-6">
-  <div className="lg:col-span-2">
-    <a href={`/${service.slug}`} aria-label={`${service.title} in Toronto`} className="block h-[96px] w-[96px] overflow-hidden rounded-xl bg-navy/5 lg:h-[110px] lg:w-[150px]">
+        <div className="grid grid-cols-[132px_1fr] items-start gap-x-8 gap-y-3 py-5 lg:grid-cols-12 lg:gap-x-0 lg:gap-y-4 lg:py-6">
+  <div className="lg:col-span-3">
+    <a href={`/${service.slug}`} aria-label={`${service.title} in Toronto`} className="block h-[132px] w-[132px] overflow-hidden rounded-xl bg-navy/5 lg:h-[145px] lg:w-[230px]">
           <img
             src={service.image.src}
             alt={service.image.alt}
@@ -36,7 +36,7 @@ export const ServiceRow = ({ service, onSelect }: ServiceRowProps) => (
         </a>
       </div>
 
-      <ul className="col-span-2 grid grid-cols-1 gap-1.5 lg:col-span-3 lg:col-start-7">
+    <ul className="col-span-2 grid grid-cols-1 gap-1.5 lg:col-span-3 lg:col-start-8">
         {service.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2 text-[13px] leading-[1.5] text-navy/75">
             <Check className="mt-[3px] h-3.5 w-3.5 shrink-0 text-azure" aria-hidden="true" />
@@ -45,7 +45,7 @@ export const ServiceRow = ({ service, onSelect }: ServiceRowProps) => (
         ))}
       </ul>
 
-      <div className="col-span-2 lg:col-span-3 lg:flex lg:justify-end">
+      <div className="col-span-2 lg:col-span-2 lg:flex lg:justify-end">
         <button
           type="button"
           onClick={() => onSelect(service.title)}
