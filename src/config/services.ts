@@ -15,7 +15,7 @@ export interface CleaningService {
 export const servicesData: CleaningService[] = [
     {
     id: "after-hours-janitorial",
-    slug: "after-hours-janitorial",
+    slug: "after-hours-janitorial-cleaning-toronto",
     title: "After-Hours Janitorial Cleaning",
     category: "commercial",
     shortDescription: "Overnight cleaning for offices and medical clinics, ready before your team arrives in the morning.",
@@ -31,7 +31,7 @@ export const servicesData: CleaningService[] = [
   },
   {
     id: "commercial-office",
-    slug: "commercial-office-cleaning",
+    slug: "commercial-office-cleaning-toronto",
     title: "Commercial & Office Cleaning",
     category: "commercial",
     shortDescription: "Reliable recurring cleaning for offices and business premises, scheduled around normal operations.",
@@ -47,7 +47,7 @@ export const servicesData: CleaningService[] = [
   },
   {
     id: "residential",
-    slug: "residential-cleaning",
+    slug: "post-construction-cleanup-toronto",
     title: "Post-Construction Cleanup",
     category: "residential",
     shortDescription: "Detailed cleanup that turns a newly built or renovated property into a move-in-ready space.",
@@ -63,7 +63,7 @@ export const servicesData: CleaningService[] = [
   },
   {
     id: "commercial",
-    slug: "commercial-cleaning",
+    slug: "high-rise-development-cleaning-toronto",
     title: "High-Rise Development Cleaning",
     category: "commercial",
     shortDescription: "Scalable cleaning support for multi-unit towers and large residential developments.",
@@ -79,7 +79,7 @@ export const servicesData: CleaningService[] = [
   },
   {
     id: "deep-cleaning",
-    slug: "deep-cleaning",
+    slug: "townhouse-residential-cleaning-toronto",
     title: "Townhouse & Residential Projects",
     category: "residential",
     shortDescription: "Consistent, detail-focused cleaning for townhouse communities and new residential builds.",
@@ -95,7 +95,7 @@ export const servicesData: CleaningService[] = [
   },
   {
     id: "move-in-out",
-    slug: "move-in-out-cleaning",
+    slug: "final-handover-cleaning-toronto",
     title: "Final Handover Cleaning",
     category: "residential",
     shortDescription: "A final presentation clean for inspections, handovers, occupancy, and new homeowners.",

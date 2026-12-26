@@ -53,9 +53,9 @@ export const Navbar = ({ onQuoteClick }: NavbarProps) => {
       >
         <Container className="flex h-[68px] items-center justify-between gap-4 sm:h-[76px]">
           <a
-            href="#home"
+            href="/#home"
             className="flex shrink-0 items-center gap-2.5"
-            aria-label={`${businessConfig.companyName} — back to top`}
+            aria-label={`${businessConfig.companyName}, back to top`}
           >
             <img
               src="/id_logo.png"
@@ -146,7 +146,7 @@ export const Navbar = ({ onQuoteClick }: NavbarProps) => {
               </a>
             ))}
             <a
-              href="#about"
+              href="/#about"
               onClick={() => setIsMenuOpen(false)}
               className="flex items-center justify-between border-b border-navy/10 py-4 text-[19px] font-semibold text-navy"
             >

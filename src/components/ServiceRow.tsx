@@ -6,19 +6,11 @@ interface ServiceRowProps {
   onSelect: (serviceTitle: string) => void;
 }
 
-/**
- * One service in the solutions list. Photograph, name, description, scope and
- * action share a baseline separated by hairlines, so four services can be
- * compared without four near-identical cards competing for attention.
- *
- * Layout: compact two-column on small screens (thumbnail beside the name,
- * scope underneath), full twelve-column row from `lg` up.
- */
 export const ServiceRow = ({ service, onSelect }: ServiceRowProps) => (
   <article className="group border-b border-navy/10 transition-colors duration-200 hover:bg-ivory/70">
         <div className="grid grid-cols-[96px_1fr] items-start gap-x-4 gap-y-3 py-5 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-4 lg:py-6">
   <div className="lg:col-span-2">
-    <div className="h-[96px] w-[96px] overflow-hidden rounded-xl bg-navy/5 lg:h-[110px] lg:w-[150px]">
+    <a href={`/${service.slug}`} aria-label={`${service.title} in Toronto`} className="block h-[96px] w-[96px] overflow-hidden rounded-xl bg-navy/5 lg:h-[110px] lg:w-[150px]">
           <img
             src={service.image.src}
             alt={service.image.alt}
@@ -26,17 +18,22 @@ export const ServiceRow = ({ service, onSelect }: ServiceRowProps) => (
             height={service.image.height}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
-        </div>
+        </a>
       </div>
 
       <div className="lg:col-span-4">
         {service.badge ? (
           <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-azure/85">{service.badge}</p>
         ) : null}
-        <h3 className="mt-1 text-[19px] font-bold leading-[1.25] text-navy sm:text-[20px]">{service.title}</h3>
+        <h3 className="mt-1 text-[19px] font-bold leading-[1.25] text-navy sm:text-[20px]">
+          <a href={`/${service.slug}`} className="hover:text-azure">{service.title}</a>
+        </h3>
         <p className="mt-1.5 max-w-[50ch] text-[14px] leading-[1.7] text-muted">{service.shortDescription}</p>
+        <a href={`/${service.slug}`} className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-azure hover:text-navy">
+          Learn more <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </div>
 
       <ul className="col-span-2 grid grid-cols-1 gap-1.5 lg:col-span-3 lg:col-start-7">

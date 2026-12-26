@@ -7,11 +7,11 @@ export interface NavLink {
 
 /** Primary navigation, shared by the header and the footer. */
 export const primaryNavLinks: NavLink[] = [
-  { label: 'Our services', href: '#services', sectionId: 'services' },
-  { label: 'How it works', href: '#process', sectionId: 'process' },
-  { label: 'Why Choose Us', href: '#why-us', sectionId: 'why-us' },
-  { label: 'Reviews', href: '#projects', sectionId: 'projects' },
-  { label: 'FAQs', href: '#faqs', sectionId: 'faqs' },
+  { label: 'Our services', href: '/#services', sectionId: 'services' },
+  { label: 'How it works', href: '/#process', sectionId: 'process' },
+  { label: 'Why Choose Us', href: '/#why-us', sectionId: 'why-us' },
+  { label: 'Reviews', href: '/#projects', sectionId: 'projects' },
+  { label: 'FAQs', href: '/#faqs', sectionId: 'faqs' },
 ];
 
 /** Every section that participates in scroll-spy, in document order. */
