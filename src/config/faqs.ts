@@ -31,8 +31,8 @@ export const faqsData: FAQItem[] = [
     answer: "Absolutely. When contacting us or submitting your quote request, simply specify your preferred date and time. We will verify schedule availability and confirm with you promptly."
   },
   {
-    id: "areas-served",
-    question: "Which areas do you serve?",
-    answer: "We serve residential and commercial customers across the Greater Toronto Area and up to 100 km around, including Toronto, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville, Burlington, Pickering, Ajax, Whitby and Oshawa. The service-area postal code is M2L 2H9."
-  }
+  id: "areas-served",
+  question: "Which areas do you serve?",
+  answer: "We serve residential and commercial customers across the Greater Toronto Area and surrounding regions in Ontario, including Toronto, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville, Burlington, Pickering, Ajax, Whitby and Oshawa. The service-area postal code is M2L 2H9."
+}
 ];

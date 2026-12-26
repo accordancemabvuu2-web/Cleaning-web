@@ -17,7 +17,7 @@ export const Footer = ({ onSelectService }: FooterProps) => (
           <div className="flex items-center gap-3">
             <img
               src="/id_logo.png"
-              alt=""
+              alt="ID Cleaning Solutions logo"
               width={48}
               height={48}
               loading="lazy"
@@ -125,9 +125,8 @@ export const Footer = ({ onSelectService }: FooterProps) => (
 
       <div className="flex flex-col items-start justify-between gap-3 pt-6 pr-16 text-[12px] text-white/60 sm:flex-row sm:items-center sm:pr-32">
         <p>
-          &copy; {new Date().getFullYear()} {businessConfig.companyName}. All rights reserved.
+          &copy; {new Date().getFullYear()} {businessConfig.companyName}, Toronto, Ontario, Canada. All rights reserved.
         </p>
-        <p>{   businessConfig.contact.physicalAddress}</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

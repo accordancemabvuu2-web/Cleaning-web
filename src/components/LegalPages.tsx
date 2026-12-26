@@ -1,27 +1,64 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { businessConfig } from '../config/business';
 import { Container } from './ui/Container';
 
 export type LegalPageType = 'privacy' | 'terms' | 'cookies';
 
-const pageMeta: Record<LegalPageType, { title: string; intro: string }> = {
+const pageMeta: Record<
+  LegalPageType,
+  { title: string; seoTitle: string; description: string; intro: string }
+> = {
   privacy: {
     title: 'Privacy Policy',
+    seoTitle: 'Privacy Policy | ID Cleaning Solutions',
+    description:
+      'How ID Cleaning Solutions in the Greater Toronto Area collects, uses and protects personal information submitted through this website.',
     intro: 'How ID Cleaning Solutions collects, uses and protects personal information.',
   },
   terms: {
     title: 'Terms of Use',
+    seoTitle: 'Terms of Use | ID Cleaning Solutions',
+    description:
+      'Terms governing your use of the ID Cleaning Solutions website and enquiries submitted through it.',
     intro: 'Terms governing your use of this website and enquiries submitted through it.',
   },
   cookies: {
     title: 'Cookie Policy',
+    seoTitle: 'Cookie Policy | ID Cleaning Solutions',
+    description:
+      'Information about cookies and similar technologies used on the ID Cleaning Solutions website.',
     intro: 'Information about cookies and similar technologies used on this website.',
   },
 };
 
+const setMeta = (selector: string, attrs: Record<string, string>) => {
+  let el = document.head.querySelector(selector) as HTMLElement | null;
+  if (!el) {
+    el = document.createElement(selector.startsWith('link') ? 'link' : 'meta');
+    document.head.appendChild(el);
+  }
+  Object.entries(attrs).forEach(([key, value]) => el!.setAttribute(key, value));
+};
+
 export const LegalPage = ({ type }: { type: LegalPageType }) => {
   const meta = pageMeta[type];
+
+  useEffect(() => {
+    document.title = meta.seoTitle;
+    setMeta('meta[name="description"]', {
+      name: 'description',
+      content: meta.description,
+    });
+    setMeta('meta[name="robots"]', {
+      name: 'robots',
+      content: 'noindex, follow',
+    });
+    setMeta('link[rel="canonical"]', {
+      rel: 'canonical',
+      href: `https://idcleaningsolutions.ca/${type}`,
+    });
+  }, [meta, type]);
 
   return (
     <>
@@ -48,9 +85,9 @@ export const LegalPage = ({ type }: { type: LegalPageType }) => {
             {type === 'terms' ? <TermsContent /> : null}
             {type === 'cookies' ? <CookiesContent /> : null}
 
-            <nav aria-label="Related legal pages" className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-navy/10 pt-5 text-[13px] font-semibold text-navy">
-              <a href="/privacy" className="hover:text-azure hover:underline">Privacy Policy</a>
-              <a href="/terms" className="hover:text-azure hover:underline">Terms of Use</a>
+            <nav data-nosnippet aria-label="Related legal pages" className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-navy/10 pt-5 text-[13px] font-semibold text-navy">
+              <a href="/privacy" className="hover:text-azure hover:underline">Privacy Policy</a>{' '}
+              <a href="/terms" className="hover:text-azure hover:underline">Terms of Use</a>{' '}
               <a href="/cookies" className="hover:text-azure hover:underline">Cookie Policy</a>
             </nav>
           </article>
@@ -73,7 +110,7 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 
 const PrivacyContent = () => (
   <>
-    <p className="mt-6 text-[12px] text-muted">{updated}</p>
+    <p data-nosnippet className="mt-6 text-[12px] text-muted">{updated}</p>
     <Section title="Who is responsible for this information">
       <p>{businessConfig.companyName} is responsible for personal information collected through this website and submitted enquiries.</p>
       <p>Privacy questions or requests can be sent to <a href={`mailto:${businessConfig.contact.email}`}>{businessConfig.contact.email}</a>, or by telephone at <a href={`tel:${businessConfig.contact.phoneNumber}`}>{businessConfig.contact.phoneDisplay}</a> or <a href={`tel:${businessConfig.contact.secondPhoneNumber}`}>{businessConfig.contact.secondPhoneDisplay}</a>.</p>
@@ -112,7 +149,7 @@ const PrivacyContent = () => (
 
 const TermsContent = () => (
   <>
-    <p className="mt-6 text-[12px] text-muted">{updated}</p>
+    <p data-nosnippet className="mt-6 text-[12px] text-muted">{updated}</p>
     <Section title="Website use">
       <p>You may use this website for lawful purposes and to make genuine enquiries about cleaning services. You must not misuse the website, attempt unauthorized access, disrupt availability, transmit harmful code, scrape against technical controls, or submit false, abusive or unlawful information.</p>
     </Section>
@@ -143,7 +180,7 @@ const TermsContent = () => (
 
 const CookiesContent = () => (
   <>
-    <p className="mt-6 text-[12px] text-muted">{updated}</p>
+    <p data-nosnippet className="mt-6 text-[12px] text-muted">{updated}</p>
     <Section title="What is used">
       <p>This website does not currently install Google Analytics or other advertising, profiling or performance analytics scripts. It may use strictly necessary hosting or security technologies required by Cloudflare to deliver and protect the site.</p>
     </Section>

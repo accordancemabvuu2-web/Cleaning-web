@@ -25,31 +25,15 @@ export interface BusinessConfig {
     suburbsServed: string[];
   };
   contact: {
-    /**
-     * International format without spaces or plus sign for wa.me links, e.g. "263771234567"
-     * Keep as empty string or placeholder until the real number is provided.
-     */
     whatsappNumber: string;
     whatsappDisplay: string;
     secondaryWhatsappNumber: string;
     secondaryWhatsappDisplay: string;
-    
-    /**
-     * Standard telephone display and tel: link format
-     */
     phoneNumber: string;
     phoneDisplay: string;
     secondPhoneNumber: string;
     secondPhoneDisplay: string;
-    
-    /**
-     * Official business contact email
-     */
     email: string;
-    
-    /**
-     * Physical office or depot address
-     */
     physicalAddress: string;
   };
   operatingHours: {
@@ -66,13 +50,13 @@ export const businessConfig: BusinessConfig = {
   ceo: 'Dinesh Mazorodze',
   managingDirector: "Innocent Chirombe",
   tagline: "Built Clean. Ready for What's Next.",
-  taglineSubtitle: "Professional Cleaning Services Across the Greater Toronto Area",
+  taglineSubtitle: "Professional Cleaning Services Across the Greater Toronto Area, Ontario",
   shortDescription:
-    "We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial after-hours or overnight contract cleaning for businesses.",
+    "ID Cleaning Solutions is a Toronto, Ontario cleaning company. We specialize in post-construction cleanups for new buildings, high-rise developments, townhouses, and large-scale residential projects, plus office and commercial after-hours or overnight contract cleaning for businesses across the Greater Toronto Area and surrounding regions.",
   location: {
-    city: "Greater Toronto Area",
+    city: "Toronto",
     country: "Canada",
-    fullDisplay: "GREATER TORONTO AREA + 100 KM AROUND, CANADA",
+    fullDisplay: "GREATER TORONTO AREA & SURROUNDING REGIONS, ONTARIO, CANADA",
     suburbsServed: [
       "Toronto",
       "Mississauga",
@@ -93,27 +77,20 @@ export const businessConfig: BusinessConfig = {
     whatsappDisplay: "+1 (416) 990-9420",
     secondaryWhatsappNumber: "14372439114",
     secondaryWhatsappDisplay: "+1 (437) 243-9114",
-    
-    // Telephone number
-        phoneNumber: "+14372439114",
+    phoneNumber: "+14372439114",
     phoneDisplay: "+1 (437) 243-9114",
-      secondPhoneNumber: "+14169909420",
+    secondPhoneNumber: "+14169909420",
     secondPhoneDisplay: "+1 (416) 990-9420",
-    
-    // Email address
     email: "admin@idcleaningsolutions.ca",
-    
-    // Public service-area postal code, not a claimed registered office address
-    physicalAddress: "509-16 Carluke Cres, M2L 2H9"
+    physicalAddress: "509-16 Carluke Cres, North York, Toronto, ON M2L 2H9, Canada"
   },
   operatingHours: {
     weekdays: "Monday – Friday: 7:30 AM – 5:30 PM",
     saturday: "Saturday: 8:00 AM – 3:00 PM",
     sunday: "Sunday: Available by prior appointment",
-    note: "Flexible scheduling across the Greater Toronto Area",
+    note: "Flexible scheduling across the Greater Toronto Area and surrounding regions, Ontario",
   },
   social: {
-    // Unset accounts are automatically hidden in the UI
     facebook: "",
     instagram: "",
     linkedin: "",
@@ -121,24 +98,15 @@ export const businessConfig: BusinessConfig = {
   },
 };
 
-/**
- * Helper to check if WhatsApp number is configured with a valid numerical string
- */
 export const isWhatsAppConfigured = (number: string): boolean => {
   const cleaned = number.replace(/[^0-9]/g, "");
   return cleaned.length >= 8 && !number.includes("EDIT_");
 };
 
-/**
- * Helper to check if Phone number is configured
- */
 export const isPhoneConfigured = (number: string): boolean => {
   return Boolean(number && number.trim() !== "" && !number.includes("EDIT_"));
 };
 
-/**
- * Helper to check if Email is configured
- */
 export const isEmailConfigured = (email: string): boolean => {
   return Boolean(email && email.includes("@") && !email.includes("EDIT_"));
 };

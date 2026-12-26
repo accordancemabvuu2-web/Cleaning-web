@@ -26,7 +26,7 @@ export const Contact = ({ selectedService }: ContactProps) => {
               Ready for a Fresher Space?
             </h2>
             <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.7] text-muted sm:text-base">
-              Tell us what you need cleaned. Get in touch for residential, office, or commercial cleaning, including recurring contracts and mutually agreed overnight schedules.
+              Tell ID Cleaning Solutions in Toronto what you need cleaned. Get in touch for residential, office, or commercial cleaning across the Greater Toronto Area and surrounding regions in Ontario, including recurring contracts and mutually agreed overnight schedules.
             </p>
           </div>
         </div>
@@ -43,18 +43,26 @@ export const Contact = ({ selectedService }: ContactProps) => {
                     Telephone
                   </dt>
                   <dd className={`${valueClass} space-y-1.5`}>
-                  <a
-  href={`tel:${businessConfig.contact.phoneNumber}`}
-  className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
->
-  {businessConfig.managingDirector.split(' ')[0]}: {businessConfig.contact.phoneDisplay}
-</a>
-<a
-  href={`tel:${businessConfig.contact.secondPhoneNumber}`}
-  className="tabular block text-[14px] font-semibold text-navy transition-colors hover:text-azure"
->
-  {businessConfig.ceo.split(' ')[0]}: {businessConfig.contact.secondPhoneDisplay}
-</a>
+                    <p className="tabular text-[14px] font-semibold text-navy">
+                      {businessConfig.managingDirector}:{' '}
+                      <a
+                        href={`tel:${businessConfig.contact.phoneNumber}`}
+                        className="transition-colors hover:text-azure"
+                      >
+                        {businessConfig.contact.phoneDisplay}
+                      </a>
+                      .
+                    </p>
+                    <p className="tabular text-[14px] font-semibold text-navy">
+                      {businessConfig.ceo}:{' '}
+                      <a
+                        href={`tel:${businessConfig.contact.secondPhoneNumber}`}
+                        className="transition-colors hover:text-azure"
+                      >
+                        {businessConfig.contact.secondPhoneDisplay}
+                      </a>
+                      .
+                    </p>
                   </dd>
                 </div>
 
@@ -106,17 +114,18 @@ export const Contact = ({ selectedService }: ContactProps) => {
               </dl>
             </Reveal>
 
-                        <Reveal delay={60}>
-              <h3 className="mt-7 text-[15px] font-bold text-navy"></h3>
+            <Reveal delay={60}>
+              <h3 className="mt-7 text-[15px] font-bold text-navy">Service area</h3>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
                 Our project cleaning teams serve new builds and residential developments throughout{' '}
                 <strong className="font-bold text-black">
-                  the Greater Toronto Area and within 100 km of Toronto
+                  the Greater Toronto Area and surrounding regions in Ontario
                 </strong>
                 , including:
-               </p>
-               <p className="mt-2 text-[14px] font-bold leading-[1.9] text-navy">
+              </p>
+              <p className="mt-2 text-[14px] font-bold leading-[1.9] text-navy">
                 {businessConfig.location.suburbsServed.join(', ')}
+                .
               </p>
             </Reveal>
           </div>

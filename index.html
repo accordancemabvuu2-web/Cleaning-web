@@ -1,23 +1,27 @@
 <!doctype html>
 
-<html lang="en" class="scroll-smooth">
+<html lang="en-CA" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/id_logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ID Cleaning Solutions | Cleaning Services Across the Greater Toronto Area</title>
+    <title>ID Cleaning Solutions Toronto | Cleaning Services in the Greater Toronto Area, Ontario</title>
     <link rel="canonical" href="https://idcleaningsolutions.ca/" />
-    <meta name="description" content="Cleaning services across the Greater Toronto Area. Post-construction, office and commercial cleaning with overnight contract services for businesses." />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="ID Cleaning Solutions is a Toronto, Ontario cleaning company serving the Greater Toronto Area and surrounding regions. Post-construction, office and commercial cleaning, including overnight contract services." />
     
     <!-- Open Graph / Meta -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="ID Cleaning Solutions | Cleaning Services Across the Greater Toronto Area" />
-    <meta property="og:description" content="Cleaning services across the Greater Toronto Area. Post-construction, office and commercial cleaning with overnight contract services for businesses." />
+    <meta property="og:site_name" content="ID Cleaning Solutions" />
+    <meta property="og:title" content="ID Cleaning Solutions Toronto | Cleaning Services in the Greater Toronto Area, Ontario" />
+    <meta property="og:description" content="ID Cleaning Solutions is a Toronto, Ontario cleaning company serving the Greater Toronto Area and surrounding regions. Post-construction, office and commercial cleaning, including overnight contract services." />
     <meta property="og:locale" content="en_CA" />
     <meta property="og:url" content="https://idcleaningsolutions.ca/" />
-    
     <meta property="og:image" content="https://idcleaningsolutions.ca/images/cleaning-crew-living-room.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ID Cleaning Solutions Toronto | Cleaning Services in the Greater Toronto Area, Ontario" />
+    <meta name="twitter:description" content="ID Cleaning Solutions is a Toronto, Ontario cleaning company serving the Greater Toronto Area and surrounding regions. Post-construction, office and commercial cleaning, including overnight contract services." />
+    <meta name="twitter:image" content="https://idcleaningsolutions.ca/images/cleaning-crew-living-room.jpg" />
     <meta name="theme-color" content="#0A2E73" />
 
     <!-- Hero photograph is the LCP element: fetch it before the bundle runs -->
@@ -32,27 +36,72 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "HomeAndConstructionBusiness",
-      "name": "ID Cleaning Solutions",
-      "url": "https://idcleaningsolutions.ca/",
-      "logo": "https://idcleaningsolutions.ca/id_logo.png",
-      "image": "https://idcleaningsolutions.ca/images/cleaning-crew-living-room.jpg",
-      "telephone": ["+1-437-243-9114", "+1-416-990-9420"],
-"email": "admin@idcleaningsolutions.ca",
-"description": "Cleaning services across the Greater Toronto Area. Post-construction, office and commercial cleaning with overnight contract services for businesses.",
-"areaServed": ["Greater Toronto Area", "Toronto", "Mississauga", "Brampton", "Vaughan", "Markham", "Richmond Hill", "Oakville", "Burlington", "Pickering", "Ajax", "Whitby", "Oshawa"],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "509-16 Carluke Cres",
-        "addressLocality": "North York",
-        "postalCode": "M2L 2H9",
-        "addressRegion": "ON",
-        "addressCountry": "CA"
-      },
-      "priceRange": "$$",
-      "openingHoursSpecification": [
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "17:30" },
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "15:00" }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://idcleaningsolutions.ca/#website",
+          "url": "https://idcleaningsolutions.ca/",
+          "name": "ID Cleaning Solutions",
+          "alternateName": ["ID Cleaning", "ID Cleaning Solutions Toronto"],
+          "inLanguage": "en-CA",
+          "publisher": { "@id": "https://idcleaningsolutions.ca/#business" }
+        },
+        {
+          "@type": "HomeAndConstructionBusiness",
+          "@id": "https://idcleaningsolutions.ca/#business",
+          "name": "ID Cleaning Solutions",
+          "alternateName": ["ID Cleaning", "ID Cleaning Solutions Toronto"],
+          "url": "https://idcleaningsolutions.ca/",
+          "logo": "https://idcleaningsolutions.ca/id_logo.png",
+          "image": "https://idcleaningsolutions.ca/images/cleaning-crew-living-room.jpg",
+          "telephone": ["+1-437-243-9114", "+1-416-990-9420"],
+          "email": "admin@idcleaningsolutions.ca",
+          "description": "ID Cleaning Solutions is a Toronto, Ontario cleaning company serving the Greater Toronto Area and surrounding regions. Post-construction, office and commercial cleaning, including overnight contract services.",
+          "areaServed": [
+            { "@type": "AdministrativeArea", "name": "Greater Toronto Area, Ontario, Canada" },
+            { "@type": "City", "name": "Toronto" },
+            { "@type": "City", "name": "Mississauga" },
+            { "@type": "City", "name": "Brampton" },
+            { "@type": "City", "name": "Vaughan" },
+            { "@type": "City", "name": "Markham" },
+            { "@type": "City", "name": "Richmond Hill" },
+            { "@type": "City", "name": "Oakville" },
+            { "@type": "City", "name": "Burlington" },
+            { "@type": "City", "name": "Pickering" },
+            { "@type": "City", "name": "Ajax" },
+            { "@type": "City", "name": "Whitby" },
+            { "@type": "City", "name": "Oshawa" }
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "509-16 Carluke Cres",
+            "addressLocality": "North York",
+            "postalCode": "M2L 2H9",
+            "addressRegion": "ON",
+            "addressCountry": "CA"
+          },
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+1-437-243-9114",
+              "contactType": "customer service",
+              "areaServed": "CA-ON",
+              "availableLanguage": ["en"]
+            },
+            {
+              "@type": "ContactPoint",
+              "telephone": "+1-416-990-9420",
+              "contactType": "customer service",
+              "areaServed": "CA-ON",
+              "availableLanguage": ["en"]
+            }
+          ],
+          "priceRange": "$$",
+          "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "17:30" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "15:00" }
+          ]
+        }
       ]
     }
     </script>

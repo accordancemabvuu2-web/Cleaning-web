@@ -49,7 +49,7 @@ export const images = {
   },
   /** Cleaner working on the façade of a high-rise building. */
   highRise: {
-    src: '/images/high-rise-window-cleaning.jpg',
+    src: '/images/high-rise-apartment-cleaning.webp',
     alt: 'Cleaner working on the exterior glazing of a high-rise residential building',
     width: 1000,
     height: 1500,
