@@ -1,8 +1,7 @@
-import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
 import { businessConfig } from '../config/business';
 import { servicesData } from '../config/services';
 import { primaryNavLinks } from '../config/navigation';
-import { sanitizeWhatsAppNumber } from '../utils/whatsapp';
 import { Container } from './ui/Container';
 
 interface FooterProps {
@@ -97,24 +96,6 @@ export const Footer = ({ onSelectService }: FooterProps) => (
               <Mail className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{businessConfig.contact.email}</span>
             </a>
-            <a
-              href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.whatsappNumber)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-start gap-2.5 transition-colors hover:text-white"
-            >
-              <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>WhatsApp {businessConfig.contact.whatsappDisplay}</span>
-            </a>
-            <a
-              href={`https://wa.me/${sanitizeWhatsAppNumber(businessConfig.contact.secondaryWhatsappNumber)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-start gap-2.5 transition-colors hover:text-white"
-            >
-              <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>WhatsApp {businessConfig.contact.secondaryWhatsappDisplay}</span>
-            </a>
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{businessConfig.contact.physicalAddress}</span>
@@ -124,9 +105,23 @@ export const Footer = ({ onSelectService }: FooterProps) => (
       </div>
 
       <div className="flex flex-col items-start justify-between gap-3 pt-6 pr-16 text-[12px] text-white/60 sm:flex-row sm:items-center sm:pr-32">
-        <p>
-          &copy; {new Date().getFullYear()} {businessConfig.companyName}, Toronto, Ontario, Canada. All rights reserved.
-        </p>
+        <div className="space-y-2">
+          <p>
+            &copy; {new Date().getFullYear()} {businessConfig.companyName}, Toronto, Ontario, Canada. All rights reserved.
+          </p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
+            <a href="/privacy" className="transition-colors hover:text-white">Privacy Policy</a>
+            <a href="/terms" className="transition-colors hover:text-white">Terms of Use</a>
+            <a href="/cookies" className="transition-colors hover:text-white">Cookie Policy</a>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-cookie-preferences'))}
+              className="transition-colors hover:text-white"
+            >
+              Cookie preferences
+            </button>
+          </nav>
+        </div>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

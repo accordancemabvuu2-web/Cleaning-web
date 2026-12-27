@@ -47,8 +47,8 @@ export interface BusinessConfig {
 
 export const businessConfig: BusinessConfig = {
   companyName: "ID Cleaning Solutions",
-  ceo: 'Dinesh Mazorodze',
-  managingDirector: "Innocent Chirombe",
+  ceo: 'Dinesh',
+  managingDirector: "Innocent",
   tagline: "Built Clean. Ready for What's Next.",
   taglineSubtitle: "Professional Cleaning Services Across the Greater Toronto Area, Ontario",
   shortDescription:

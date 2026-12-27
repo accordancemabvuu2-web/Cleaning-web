@@ -87,11 +87,31 @@ export const ServicePage = ({ service }: { service: CleaningService }) => {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 max-w-[58ch] text-[14px] leading-[1.75] text-muted">
+                       <p className="mt-5 max-w-[58ch] text-[14px] leading-[1.75] text-muted">
               Every job is scoped before we start, so team size, timing, access and finish standard are
-              agreed in advance. Contact {businessConfig.managingDirector} on {businessConfig.contact.phoneDisplay} or{' '}
-              {businessConfig.ceo} on {businessConfig.contact.secondPhoneDisplay}, or email {businessConfig.contact.email}.
+              agreed in advance.
             </p>
+            <h3 className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-azure">Contact us</h3>
+            <ul className="mt-3 grid gap-1.5 text-[14px] leading-[1.6] text-muted">
+              <li>
+                {businessConfig.managingDirector.split(' ')[0]}:{' '}
+                <a href={`tel:${businessConfig.contact.phoneNumber}`} className="font-semibold text-navy hover:text-azure">
+                  {businessConfig.contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                {businessConfig.ceo.split(' ')[0]}:{' '}
+                <a href={`tel:${businessConfig.contact.secondPhoneNumber}`} className="font-semibold text-navy hover:text-azure">
+                  {businessConfig.contact.secondPhoneDisplay}
+                </a>
+              </li>
+              <li>
+                Email:{' '}
+                <a href={`mailto:${businessConfig.contact.email}`} className="font-semibold text-navy hover:text-azure">
+                  {businessConfig.contact.email}
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div>
@@ -107,7 +127,7 @@ export const ServicePage = ({ service }: { service: CleaningService }) => {
               <div>
                 <h3 className="text-[15px] font-bold text-navy">How do I get a quote?</h3>
                 <p className="mt-1 text-[14px] leading-[1.7] text-muted">
-                  Call {businessConfig.contact.phoneDisplay} or use the contact form on our homepage.
+                                   Call, WhatsApp or use the contact form on our homepage.
                   Tell us the property type, size, location and timing, and we will confirm scope and price.
                 </p>
               </div>

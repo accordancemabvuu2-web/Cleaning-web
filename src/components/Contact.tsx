@@ -83,17 +83,15 @@ export const Contact = ({ selectedService }: ContactProps) => {
                   </div>
                 ) : null}
 
-                <div className="py-3.5">
+              
+                                 <div className="py-3.5">
                   <dt className={termClass}>
                     <MapPin className="h-3.5 w-3.5 shrink-0 text-azure" aria-hidden="true" />
-                    Location
+                    Address
                   </dt>
                   <dd className={valueClass}>
-                    <span className="block text-[14px] font-semibold text-navy">
-                      {businessConfig.location.fullDisplay}
-                    </span>
-                    <span className="mt-0.5 block text-[13px] leading-[1.6] text-muted">
-                      <b>Address</b>: {businessConfig.contact.physicalAddress}
+                    <span className="block text-[14px] font-semibold leading-[1.6] text-navy">
+                      {businessConfig.contact.physicalAddress}
                     </span>
                   </dd>
                 </div>
@@ -118,8 +116,8 @@ export const Contact = ({ selectedService }: ContactProps) => {
               <h3 className="mt-7 text-[15px] font-bold text-navy">Service area</h3>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
                 Our project cleaning teams serve new builds and residential developments throughout{' '}
-                <strong className="font-bold text-black">
-                  the Greater Toronto Area and surrounding regions in Ontario
+                                <strong className="text-[14px] font-semibold text-navy">
+                  {businessConfig.location.fullDisplay}
                 </strong>
                 , including:
               </p>

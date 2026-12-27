@@ -8,9 +8,9 @@ interface ServiceRowProps {
 
 export const ServiceRow = ({ service, onSelect }: ServiceRowProps) => (
   <article className="group border-b border-navy/10 transition-colors duration-200 hover:bg-ivory/70">
-        <div className="grid grid-cols-[132px_1fr] items-start gap-x-8 gap-y-3 py-5 lg:grid-cols-12 lg:gap-x-0 lg:gap-y-4 lg:py-6">
-  <div className="lg:col-span-3">
-    <a href={`/${service.slug}`} aria-label={`${service.title} in Toronto`} className="block h-[132px] w-[132px] overflow-hidden rounded-xl bg-navy/5 lg:h-[145px] lg:w-[230px]">
+        <div className="grid grid-cols-[132px_1fr] items-stretch gap-x-5 gap-y-3 py-5 lg:grid-cols-12 lg:items-start lg:gap-x-0 lg:gap-y-4 lg:py-6">
+  <div className="h-full lg:col-span-3">
+    <a href={`/${service.slug}`} aria-label={`${service.title} in Toronto`} className="block h-full min-h-[132px] w-[132px] overflow-hidden rounded-xl bg-navy/5 lg:h-[145px] lg:w-[230px]">
           <img
             src={service.image.src}
             alt={service.image.alt}
