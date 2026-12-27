@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Settings2, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 const STORAGE_KEY = 'id-cleaning-solutions-cookie-preferences';
 
@@ -35,22 +35,7 @@ export const CookieConsent = () => {
     setManage(false);
   };
 
-  if (!open) {
-    return (
-      <button
-        type="button"
-        onClick={() => {
-          setManage(true);
-          setOpen(true);
-        }}
-        className="fixed bottom-20 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-3 py-2 text-[12px] font-semibold text-navy shadow-subtle hover:border-azure sm:bottom-24 sm:right-6"
-        aria-label="Open cookie preferences"
-      >
-        <Settings2 className="h-4 w-4" aria-hidden="true" />
-        Cookie preferences
-      </button>
-    );
-  }
+  if (!open) return null;
 
   return (
     <aside
